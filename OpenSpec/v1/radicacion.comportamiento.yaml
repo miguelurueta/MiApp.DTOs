@@ -1,0 +1,50 @@
+openSpec: 1.0.0
+info:
+  title: Comportamiento de Radicación
+  version: v1
+  module: Radicación
+  policy: STRICT_BACKEND_SOURCE_OF_TRUTH
+
+behaviors:
+  - specId: RAD-001
+    nombre: cargar plantilla
+    sourceDtos:
+      request:
+        - PlantillaRadicadoDTO
+      response:
+        - PlantillaRadicadoDTO
+
+  - specId: RAD-002
+    nombre: render campos
+    sourceDtos:
+      request:
+        - PlantillaRadicadoDTO
+      response:
+        - CamposPlantillaDTO[]
+
+  - specId: RAD-003
+    nombre: validar campo
+    sourceDtos:
+      request:
+        - CamposPlantillaDTO
+        - CAMPOS_PLANTILLA_VALIDACION
+        - validacion_plantilla
+      response:
+        - TipoValidacionCampoResult
+
+  - specId: RAD-004
+    nombre: enviar radicado
+    sourceDtos:
+      request:
+        - PlantillaRadicadoDTO
+        - CamposPlantillaDTO[]
+      response:
+        - datos_plantilla_validacion
+
+  - specId: RAD-005
+    nombre: error validación
+    sourceDtos:
+      request:
+        - CAMPOS_PLANTILLA_VALIDACION
+      response:
+        - CAMPOS_PLANTILLA_VALIDACION_PQR

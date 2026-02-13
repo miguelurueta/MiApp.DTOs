@@ -1,0 +1,257 @@
+openSpec: 1.0.0
+info:
+  title: Contrato de Radicación
+  version: v1
+  module: Radicación
+  policy: STRICT_BACKEND_SOURCE_OF_TRUTH
+  sourceOfTruth:
+    dtos:
+      - DTOs/Radicacion/PlatillaRadicado/PlantillaRadicadoDTO.cs
+      - DTOs/Radicacion/PlantillaValidacion/PlantillaValidacionDtos.cs
+      - DTOs/Radicacion/Tramite/CDeRelacionEstadoRetriccionD.cs
+
+models:
+  TipoValidacionCampoResult:
+    type: object
+    properties:
+      TipoScript: { type: integer }
+      IdSCript: { type: integer }
+    required: [TipoScript, IdSCript]
+
+  class_detalle_plantilla_radicado:
+    type: object
+    properties:
+      System_Plantilla_Radicado_id_Plantilla: { type: integer }
+      Campo_Plantilla: { type: string }
+      Tipo_Campo: { type: string }
+      Comportamiento_Campo: { type: string }
+      Alias_Campo: { type: string }
+      Orden_Campo: { type: integer }
+      Estado_Campo: { type: integer }
+      Descripcion_Campo: { type: string }
+      Campo_Obligatorio: { type: string }
+      campo_sistema: { type: integer }
+      ID_SCRIPT: { type: integer }
+      TIPO_SCRIPT: { type: string }
+      COMBINACION_TECLA: { type: string }
+      VALOR_SCRIPT: { type: string }
+      ESTADO_ESCRIPT: { type: string }
+      PLATAFORMA_SCRIPT: { type: string }
+      ID_CAMPO_ASPNET: { type: string }
+      TEXTO_CAMPO: { type: string }
+      TEXTO_CAMPO_MODIFICADO: { type: string }
+      estado_dinamico_estatico: { type: integer }
+      Campo_rad_interno: { type: integer }
+      Campo_rad_externo: { type: integer }
+      long_campo: { type: integer }
+
+  Campos_Plantilla:
+    type: object
+    properties:
+      System_Plantilla_Radicado_id_Plantilla: { type: integer }
+      Campo_Plantilla: { type: string }
+      Tipo_Campo: { type: string }
+      tam_campo: { type: integer }
+      Comportamiento_Campo: { type: string }
+      Alias_Campo: { type: string }
+      Orden_Campo: { type: integer }
+      Estado_Campo: { type: integer }
+      Descripcion_Campo: { type: string }
+      Campo_Obligatorio: { type: string }
+      campo_sistema: { type: integer }
+      ID_SCRIPT: { type: integer }
+      TIPO_SCRIPT: { type: string }
+      COMBINACION_TECLA: { type: string }
+      VALOR_SCRIPT: { type: string }
+      ESTADO_ESCRIPT: { type: string }
+      PLATAFORMA_SCRIPT: { type: string }
+      ID_CAMPO_ASPNET: { type: string }
+      TEXTO_CAMPO: { type: string }
+      TEXTO_CAMPO_MODIFICADO: { type: string }
+      VALUE_CAMPO: {}
+      estado_dinamico_estatico: { type: integer }
+      Campo_rad_interno: { type: integer }
+      Campo_rad_externo: { type: integer }
+      Campo_rad_simple: { type: integer }
+      TagSesion: { type: string }
+      disable_campo: { type: integer }
+
+  PlantillaRadicadoDTO:
+    type: object
+    properties:
+      System_Plantilla_Radicado_id_Plantilla: { type: integer }
+      NOMBRE_PLANTILLA_RADICADO: { type: string }
+      TIPO_PLANTILLA: { type: string }
+      Permiso_Radicado: { type: integer }
+      Permiso_Consulta: { type: integer }
+
+  CamposPlantillaDTO:
+    type: object
+    properties:
+      System_Plantilla_Radicado_id_Plantilla: { type: integer }
+      Campo_Plantilla: { type: string }
+      Tipo_Campo: { type: string }
+      tam_campo: { type: integer }
+      Comportamiento_Campo: { type: string }
+      Alias_Campo: { type: string }
+      Orden_Campo: { type: integer }
+      Estado_Campo: { type: integer }
+      Descripcion_Campo: { type: string }
+      Campo_Obligatorio: { type: integer }
+      campo_sistema: { type: integer }
+      ID_SCRIPT: { type: integer }
+      TIPO_SCRIPT: { type: integer }
+      COMBINACION_TECLA: { type: string }
+      VALOR_SCRIPT: { type: string }
+      ESTADO_ESCRIPT: { type: integer }
+      PLATAFORMA_SCRIPT: { type: string }
+      ID_CAMPO_ASPNET: { type: string }
+      TEXTO_CAMPO: { type: string }
+      TEXTO_CAMPO_MODIFICADO: { type: string }
+      VALUE_CAMPO: {}
+      estado_dinamico_estatico: { type: integer }
+      Campo_rad_interno: { type: integer }
+      Campo_rad_externo: { type: integer }
+      Campo_rad_simple: { type: integer }
+      TagSesion: { type: string }
+      disable_campo: { type: integer }
+
+  CAMPOS_PLANTILLA_VALIDACION_PQR:
+    type: object
+    properties:
+      ID_CAMPO: { type: integer }
+      Nombre_Campo: { type: string }
+      Tipo_Campo: { type: string }
+      Unico_campo: { type: integer }
+      Aloja_null_campo: { type: integer }
+      Visible_Campo: { type: integer }
+      Obligatorio_Campo: { type: integer }
+      Campo_Iidenti_pqr: { type: integer }
+      Campo_anualidad_pqr: { type: integer }
+      Campo_nombre_pqr: { type: integer }
+      Aleas_Campo_pqr: { type: string }
+      Campo_correo_electrnico_pqr: { type: integer }
+      Orden_Campos: { type: integer }
+      IDENTI_CAMPO: { type: integer }
+      TEXTO_CAMPO: { type: string }
+      TEXTO_CAMPO_MODIFICADO: { type: string }
+      valida_capital_text: { type: integer }
+      Campo_clasifcacion_identificacion_pqr: { type: integer }
+      Campo_clasificacion_identificacion: { type: integer }
+      Campo_clasificacion_poblacion_pqr: { type: integer }
+      Campo_clasificacion_poblacion: { type: integer }
+      Campo_clasificacion_sexo_pqr: { type: integer }
+      Campo_clasificacion_sexo: { type: integer }
+      tipo_iteractua_campo: { type: integer }
+      tipo_agrupacion_campo: { type: integer }
+
+  CAMPOS_PLANTILLA_VALIDACION:
+    type: object
+    properties:
+      ID_CAMPO: { type: integer }
+      Nombre_Campo: { type: string }
+      Tipo_Campo: { type: string }
+      Unico_campo: { type: integer }
+      Aloja_null_campo: { type: integer }
+      Visible_Campo: { type: integer }
+      Obligatorio_Campo: { type: integer }
+      Orden_Campos: { type: integer }
+      IDENTI_CAMPO: { type: integer }
+      TEXTO_CAMPO: { type: string }
+      TEXTO_CAMPO_MODIFICADO: { type: string }
+      valida_capital_text: { type: integer }
+      Campo_nombre_pqr: { type: integer }
+      Campo_correo_electrnico_pqr: { type: integer }
+      Aleas_Campo_pqr: { type: string }
+
+  validacion_plantilla:
+    type: object
+    properties:
+      ID_SCRIPT: { type: integer }
+      Campo_Plantilla: { type: string }
+      TIPO_SCRIPT: { type: integer }
+      COMBINACION_TECLA: { type: string }
+      VALOR_SCRIPT: { type: string }
+      ESTADO_ESCRIPT: { type: integer }
+      PLATAFORMA_SCRIPT: { type: string }
+      IDENTI_CAMPO: { type: integer }
+      TEXTO_CAMPO: { type: string }
+      TEXTO_CAMPO_MODIFICADO: { type: string }
+
+  asignacion_plantilla_validacion:
+    type: object
+    properties:
+      Nombre_Campo_Fuente_Pla_Validacion: { type: string }
+      Tipo_Campo_Fuente_Pla_Validacion: { type: string }
+      Valor_Campo_Fuente_Pla_Validacion: { type: string }
+      Nombre_Campo_Destino_Pla_Radicacion: { type: string }
+      Tipo_Campo_Destino_Pla_Radciacion: { type: string }
+      Valor_Campo_Destino_Pla_Radicacion: { type: string }
+
+  datos_plantilla_validacion:
+    type: object
+    properties:
+      id_plantilla_validacion: { type: integer }
+      datos_campo_plantilla: { type: string }
+
+  CDeRelacionEstadoRetriccionD:
+    type: object
+    properties:
+      IdRestriTipoDestInterno: { type: integer }
+      IdTipoRestriccion: { type: integer }
+      DescripcionTipo: { type: string, maxLength: 255 }
+      MoluloRadicacion: { type: integer }
+      ModuloRadicacionSimple: { type: integer }
+      ModuloRadicacionInterna: { type: integer }
+
+operations:
+  - specId: RAD-001
+    name: cargarPlantilla
+    request:
+      $ref: '#/models/PlantillaRadicadoDTO'
+    response:
+      $ref: '#/models/PlantillaRadicadoDTO'
+
+  - specId: RAD-002
+    name: renderCampos
+    request:
+      $ref: '#/models/PlantillaRadicadoDTO'
+    response:
+      type: array
+      items:
+        $ref: '#/models/CamposPlantillaDTO'
+
+  - specId: RAD-003
+    name: validarCampo
+    request:
+      type: object
+      properties:
+        campo:
+          $ref: '#/models/CamposPlantillaDTO'
+        validacion:
+          $ref: '#/models/CAMPOS_PLANTILLA_VALIDACION'
+        script:
+          $ref: '#/models/validacion_plantilla'
+    response:
+      $ref: '#/models/TipoValidacionCampoResult'
+
+  - specId: RAD-004
+    name: enviarRadicado
+    request:
+      type: object
+      properties:
+        plantilla:
+          $ref: '#/models/PlantillaRadicadoDTO'
+        campos:
+          type: array
+          items:
+            $ref: '#/models/CamposPlantillaDTO'
+    response:
+      $ref: '#/models/datos_plantilla_validacion'
+
+  - specId: RAD-005
+    name: errorValidacion
+    request:
+      $ref: '#/models/CAMPOS_PLANTILLA_VALIDACION'
+    response:
+      $ref: '#/models/CAMPOS_PLANTILLA_VALIDACION_PQR'
