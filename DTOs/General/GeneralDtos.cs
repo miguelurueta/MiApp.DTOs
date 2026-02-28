@@ -51,16 +51,16 @@ namespace MiApp.DTOs.DTOs.General
     // ------------------------------
     // TOM SELECT
     // ------------------------------
-    public class class_config_gneral_service_row_option_tom_select
+    public class rowTomSelect
     {
-        public int id_value { get; set; }
-        public string tex_value { get; set; }
-        public string text_value_descritipo { get; set; }
+        public int idValue { get; set; }
+        public string texValue { get; set; } = "";
+        public string textValueDescritipo { get; set; } = "";
     }
 
     public class class_config_gneral_service_row_tom
     {
-        public List<class_config_gneral_service_row_option_tom_select> row_tom { get; set; }
+        public List<rowTomSelect> row_tom { get; set; }
         public string error_gestion { get; set; }
     }
 
@@ -133,7 +133,7 @@ namespace MiApp.DTOs.DTOs.General
         public string name_tab_control { get; set; }
         public List<Class_config_general_event_element> event_control { get; set; }
         public string onChangeAction { get; set; }
-        public List<Class_service_ilist_drowlist> ilist_row_drowlist { get; set; }
+        public List<serviceIlistdrow> ilist_row_drowlist { get; set; }
         public List<Class_config_general_service_drowlist> config_service_drowlis { get; set; }
         public List<Class_config_general_service_drowlist> config_service_drowlis_destino { get; set; }
         public List<Class_config_general_service_boton_atributes_awsome> config_service_boton_atributes_awsome { get; set; }
@@ -144,7 +144,7 @@ namespace MiApp.DTOs.DTOs.General
         public string title_control { get; set; }
         public string type_cells_alow_control { get; set; }
         public string tooltipAyuda { get; set; }
-        public int Tipo_script { get; set; }
+        public string Tipo_script { get; set; }
         public int id_escript { get; set; }
         public string name_plantilla_validacion { get; set; }
         public int id_plantilla { get; set; }
@@ -156,7 +156,7 @@ namespace MiApp.DTOs.DTOs.General
         public string Tom_option { get; set; }
         public string Tom_item { get; set; }
         public List<class_config_gneral_service_row_tom> Item_Tom_Select { get; set; }
-        public List<class_config_gneral_service_row_option_tom_select> Item_Tom_row { get; set; }
+        public List<rowTomSelect> Item_Tom_row { get; set; }
         public ParameterTomSelelect TomPParameterTomSelelect { get; set; }
         public string serviceName { get; set; }
         public string apiMethod { get; set; }
@@ -220,10 +220,10 @@ namespace MiApp.DTOs.DTOs.General
     // ------------------------------
     // ROW DROP LIST DTO
     // ------------------------------
-    public class Class_service_ilist_drowlist
+    public class serviceIlistdrow
     {
-        public string id_value { get; set; }
-        public string value_campo { get; set; }
+        public int? idValue { get; set; }
+        public required string Value { get; set; }
     }
 
     // ------------------------------
@@ -268,14 +268,12 @@ namespace MiApp.DTOs.DTOs.General
         public int IdTipoRestriccion { get; set; }
         public int IdRestriccion { get; set; }
     }
-    //public class ParameterTomSelelect
-    //{
-    //    public List<CamposTomList> CamposTomList { get; set; }
-    //    public List<CamposTomSelect> CamposTomSelect { get; set; }
-    //    public string NameCampoPrimary { get; set; }
-    //    public string ValueAuto { get; set; }
-    //    public string NombrePlantillaValidacion { get; set; }
-    //}
+    public class ParameterDropDonws
+    {
+        public int idScript { get; set; }
+        public string nombreCampo { get; set; } = "";
+        public string valueCampo { get; set; } = "";
+    }
     public class CamposTomSelect
     {
         public string NombreCampoTomSlect { get; set; }
@@ -316,19 +314,19 @@ namespace MiApp.DTOs.DTOs.General
 
     public class ParameterAutoComplete
     {
-        public string TextoBuscado { get; set; }
-        public string defaultDbAlias { get; set; }
-        public string tbl_control { get; set; }
-        public string name_campo { get; set; }
+        public string TextoBuscado { get; set; } = string.Empty;
+        public string defaultDbAlias { get; set; } = string.Empty;
+        public string tbl_control { get; set; } = string.Empty;
+        public string name_campo { get; set; } = string.Empty;
 
-        public Dictionary<string, object> extraParams { get; set; }
-            = new Dictionary<string, object>();
+        //public Dictionary<string, object> extraParams { get; set; }
+        //    = new Dictionary<string, object>();
     }
 
     public class ReturnAutoComplete
     {
-        public string id_value { get; set; }
-        public string tex_value { get; set; }
+        public int? idValue { get; set; }
+        public string texValue { get; set; }=string.Empty;
     }
 
     #endregion

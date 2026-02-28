@@ -59,7 +59,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
     {
         public int ID_SCRIPT { get; set; }
         public string Campo_Plantilla { get; set; }
-        public int TIPO_SCRIPT { get; set; }
+        public string TIPO_SCRIPT { get; set; }
         public string COMBINACION_TECLA { get; set; }
         public string VALOR_SCRIPT { get; set; }
         public int ESTADO_ESCRIPT { get; set; }

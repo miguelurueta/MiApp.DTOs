@@ -11,7 +11,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlatillaRadicado
     // ============================
     public class TipoValidacionCampoResult
     {
-        public int TipoScript { get; set; }
+        public string TipoScript { get; set; }= string.Empty;
         public int IdSCript { get; set; }
     }
     // =====================================================
@@ -99,7 +99,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlatillaRadicado
         public int Campo_Obligatorio { get; set; }
         public int campo_sistema { get; set; }
         public int ID_SCRIPT { get; set; }
-        public int TIPO_SCRIPT { get; set; }
+        public string TIPO_SCRIPT { get; set; }
         public string COMBINACION_TECLA { get; set; }
         public string VALOR_SCRIPT { get; set; }
         public int ESTADO_ESCRIPT { get; set; }
