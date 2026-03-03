@@ -1,0 +1,152 @@
+﻿namespace MiApp.DTOs.DTOs.UI.MuiTable
+{
+    /// <summary>
+    /// Generic dynamic table response with configuration and rows.
+    /// </summary>
+    public sealed class DynamicUiTableDto
+    {
+        public string TableId { get; set; } = string.Empty;
+        public string Title { get; set; } = string.Empty;
+        public List<UiColumnDto> Columns { get; set; } = [];
+        public List<UiRowDto> Rows { get; set; } = [];
+        public List<UiActionDto> ToolbarActions { get; set; } = [];
+        public List<UiActionDto> BulkActions { get; set; } = [];
+        public List<UiActionDto> RowActions { get; set; } = [];
+        public List<UiCellActionDto> CellActions { get; set; } = [];
+        public List<string> UserClaims { get; set; } = [];
+        public PaginationDto? Pagination { get; set; }
+        public SortingDto? Sorting { get; set; }
+    }
+
+    /// <summary>
+    /// Dynamic table response with only rows and paging.
+    /// </summary>
+    public sealed class DynamicUiRowsOnlyDto
+    {
+        public string TableId { get; set; } = string.Empty;
+        public List<UiRowDto> Rows { get; set; } = [];
+        public PaginationDto? Pagination { get; set; }
+    }
+
+    /// <summary>
+    /// Query request for dynamic table.
+    /// </summary>
+    public sealed class DynamicUiTableQueryRequestDto
+    {
+        public string TableId { get; set; } = string.Empty;
+        public string DefaultDbAlias { get; set; } = string.Empty;
+        public int Page { get; set; } = 1;
+        public int PageSize { get; set; } = 25;
+        public string SortField { get; set; } = string.Empty;
+        public string SortDir { get; set; } = "asc";
+        public string Search { get; set; } = string.Empty;
+        public bool IncludeConfig { get; set; } = true;
+        public bool UseColumnConfigFromDb { get; set; } = true;
+        public List<UiColumnDto>? FixedColumns { get; set; }
+        public List<string> UserClaims { get; set; } = [];
+    }
+
+    /// <summary>
+    /// Action execution request for dynamic table.
+    /// </summary>
+    public sealed class ExecuteUiActionRequestDto
+    {
+        public string TableId { get; set; } = string.Empty;
+        public string ActionId { get; set; } = string.Empty;
+        public string DefaultDbAlias { get; set; } = string.Empty;
+        public string? RowId { get; set; }
+        public string? ColumnKey { get; set; }
+        public List<string>? SelectedRowIds { get; set; }
+        public Dictionary<string, object?>? Payload { get; set; }
+        public List<string> UserClaims { get; set; } = [];
+    }
+
+    /// <summary>
+    /// Column configuration.
+    /// </summary>
+    public sealed class UiColumnDto
+    {
+        public string Key { get; set; } = string.Empty;
+        public string ColumnName { get; set; } = string.Empty;
+        public string HeaderName { get; set; } = string.Empty;
+        public string DataType { get; set; } = "text";
+        public string RenderType { get; set; } = "grid_text";
+        public bool Visible { get; set; } = true;
+        public bool Sortable { get; set; } = true;
+        public int Order { get; set; }
+        public int Width { get; set; } = 120;
+        public string Align { get; set; } = "left";
+        public bool IsActionColumn { get; set; }
+    }
+
+    /// <summary>
+    /// Row payload for dynamic table.
+    /// </summary>
+    public sealed class UiRowDto
+    {
+        public string Id { get; set; } = string.Empty;
+        public Dictionary<string, object?> Values { get; set; } = [];
+        public Dictionary<string, object?>? Meta { get; set; }
+    }
+
+    /// <summary>
+    /// Generic action definition.
+    /// </summary>
+    public sealed class UiActionDto
+    {
+        public string ActionId { get; set; } = string.Empty;
+        public string Label { get; set; } = string.Empty;
+        public string Placement { get; set; } = "row";
+        public string Presentation { get; set; } = "button";
+        public string Behavior { get; set; } = "api_call";
+        public Dictionary<string, object?>? BehaviorConfig { get; set; }
+        public string? Icon { get; set; }
+        public string? Tone { get; set; }
+        public bool RequiresConfirm { get; set; }
+        public string? ConfirmTitle { get; set; }
+        public string? ConfirmMessage { get; set; }
+        public List<string>? RequiredClaimsAny { get; set; }
+        public List<string>? RequiredClaimsAll { get; set; }
+        public string? ClaimKey { get; set; }
+        public List<RowRuleDto>? Rules { get; set; }
+    }
+
+    /// <summary>
+    /// Action bound to a specific column.
+    /// </summary>
+    public sealed class UiCellActionDto
+    {
+        public string ColumnKey { get; set; } = string.Empty;
+        public UiActionDto Action { get; set; } = new();
+    }
+
+    /// <summary>
+    /// Rule for row or cell action visibility.
+    /// </summary>
+    public sealed class RowRuleDto
+    {
+        public string Type { get; set; } = "equals";
+        public string Field { get; set; } = string.Empty;
+        public string? Value { get; set; }
+        public List<string>? Values { get; set; }
+    }
+
+    /// <summary>
+    /// Pagination payload.
+    /// </summary>
+    public sealed class PaginationDto
+    {
+        public int Page { get; set; } = 1;
+        public int PageSize { get; set; } = 25;
+        public int Total { get; set; }
+    }
+
+    /// <summary>
+    /// Sorting payload.
+    /// </summary>
+    public sealed class SortingDto
+    {
+        public string SortField { get; set; } = string.Empty;
+        public string SortDir { get; set; } = "asc";
+    }
+}
