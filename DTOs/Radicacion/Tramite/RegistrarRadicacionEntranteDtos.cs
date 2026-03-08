@@ -7,15 +7,70 @@
         public string Valor { get; set; } = string.Empty;
     }
 
+    public sealed class RemitenteRadicacionDto
+    {
+        public string Nombre { get; set; } = string.Empty;
+        public int id_Dest_Ext { get; set; }
+    }
+
+    public sealed class TipoTramiteRadicacionDto
+    {
+        public string Descripcion { get; set; } = string.Empty;
+        public int tipo_doc_entrante { get; set; }
+    }
+
+    public sealed class DestinatarioRadicacionDto
+    {
+        public string Destinatario { get; set; } = string.Empty;
+        public int id_Remit_Dest_Int { get; set; }
+    }
+
+    public sealed class FlujoTrabajoRadicacionDto
+    {
+        public string NombreFlujo { get; set; } = string.Empty;
+        public int id_tipo_flujo_workflow { get; set; }
+    }
+
+    public sealed class TipoRadicadoEntradaDto
+    {
+        public string TipoRadicacion { get; set; } = string.Empty;
+        public int IdTipoRadicado { get; set; }
+    }
+
+    public sealed class TipoPlantillaRadicadoDto
+    {
+        public string TipoPlantillaRadicado { get; set; } = string.Empty;
+        public int IdTipoPlantillaRdicado { get; set; }
+    }
+
+    public sealed class ExpedienteRelacionadoDto
+    {
+        public string Expediente { get; set; } = string.Empty;
+        public int idExpediente { get; set; }
+    }
+
+    public sealed class RadicadoRelacionadoDto
+    {
+        public string consecutivoRelacionadohijo { get; set; } = string.Empty;
+        public int idregistroradicadohijo { get; set; }
+        public int idplantillahijo { get; set; }
+    }
+
     public sealed class RegistrarRadicacionEntranteRequestDto
     {
         public int IdPlantilla { get; set; }
-        public string TipoRadicacion { get; set; } = string.Empty;
-        public string Asunto { get; set; } = string.Empty;
-        public string Remitente { get; set; } = string.Empty;
-        public int? IdExpediente { get; set; }
-        public bool EsRelacionado { get; set; }
-        public List<int> RadicadosRelacionados { get; set; } = [];
+        public string ASUNTO { get; set; } = string.Empty;
+        public RemitenteRadicacionDto Remitente { get; set; } = new();
+        public DestinatarioRadicacionDto Destinatario { get; set; } = new();
+        public TipoTramiteRadicacionDto Tipo_tramite { get; set; } = new();
+        public FlujoTrabajoRadicacionDto RE_flujo_trabajo { get; set; } = new();
+        public TipoRadicadoEntradaDto TipoRadicado { get; set; } = new();
+        public TipoPlantillaRadicadoDto TipoPlantillaRadicado { get; set; } = new();
+        public ExpedienteRelacionadoDto expedienteRelacionado { get; set; } = new();
+        public List<RadicadoRelacionadoDto> radicadoRelacionados { get; set; } = [];
+        public string ANEXOS_COR { get; set; } = string.Empty;
+        public string FECHALIMITERESPUESTA { get; set; } = string.Empty;
+        public int? numeroFolios { get; set; }
         public List<CampoRadicacionDto> Campos { get; set; } = [];
     }
 
@@ -32,7 +87,7 @@
         public int IdPlantilla { get; set; }
         public string TipoRadicacion { get; set; } = string.Empty;
         public string Asunto { get; set; } = string.Empty;
-        public string Remitente { get; set; } = string.Empty;
+        public RemitenteRadicacionDto Remitente { get; set; } = new();
     }
 
     public sealed class ValidarRadicacionEntranteResponseDto
