@@ -100,6 +100,7 @@
         public string Presentation { get; set; } = "button";
         public string Behavior { get; set; } = "api_call";
         public Dictionary<string, object?>? BehaviorConfig { get; set; }
+        public DynamicUiActionRequestDto? Request { get; set; }
         public string? Icon { get; set; }
         public string? Tone { get; set; }
         public bool RequiresConfirm { get; set; }
@@ -118,6 +119,15 @@
     {
         public string ColumnKey { get; set; } = string.Empty;
         public UiActionDto Action { get; set; } = new();
+    }
+
+    /// <summary>
+    /// Defines how frontend should build the action request from row values.
+    /// </summary>
+    public sealed class DynamicUiActionRequestDto
+    {
+        public string? RowIdField { get; set; }
+        public Dictionary<string, string>? PayloadFields { get; set; }
     }
 
     /// <summary>
