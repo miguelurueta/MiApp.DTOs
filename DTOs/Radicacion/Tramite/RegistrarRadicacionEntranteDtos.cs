@@ -1,4 +1,6 @@
-﻿namespace MiApp.DTOs.DTOs.Radicacion.Tramite
+using System.Text.Json.Serialization;
+
+namespace MiApp.DTOs.DTOs.Radicacion.Tramite
 {
     public sealed class CampoRadicacionDto
     {
@@ -58,6 +60,7 @@
 
     public sealed class RegistrarRadicacionEntranteRequestDto
     {
+        [JsonIgnore]
         public int IdPlantilla { get; set; }
         public int tipoModuloRadicacion { get; set; } = 1;
         public string ASUNTO { get; set; } = string.Empty;
