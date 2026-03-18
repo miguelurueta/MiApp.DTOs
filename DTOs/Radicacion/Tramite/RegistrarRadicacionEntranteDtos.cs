@@ -59,6 +59,7 @@
     public sealed class RegistrarRadicacionEntranteRequestDto
     {
         public int IdPlantilla { get; set; }
+        public int tipoModuloRadicacion { get; set; } = 1;
         public string ASUNTO { get; set; } = string.Empty;
         public RemitenteRadicacionDto Remitente { get; set; } = new();
         public DestinatarioRadicacionDto Destinatario { get; set; } = new();
