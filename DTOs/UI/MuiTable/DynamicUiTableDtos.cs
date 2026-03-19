@@ -62,14 +62,30 @@
     }
 
     /// <summary>
-    /// Column configuration.
+    /// Column configuration interpreted by frontend adapters such as MUI DataGrid or Ant Design Table.
     /// </summary>
     public sealed class UiColumnDto
     {
+        /// <summary>
+        /// Stable column identifier. Maps naturally to `field` in MUI and `key` in Ant Design.
+        /// </summary>
         public string Key { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Backend/source field name. Frontends may map this to `dataIndex` when needed.
+        /// </summary>
         public string ColumnName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Human-readable title. Maps naturally to `headerName` in MUI and `title` in Ant Design.
+        /// </summary>
         public string HeaderName { get; set; } = string.Empty;
         public string DataType { get; set; } = "text";
+
+        /// <summary>
+        /// Semantic rendering hint, not a hard dependency on any UI framework.
+        /// Existing values like `grid_text`, `grid_datetime`, and `grid_chip` remain valid aliases.
+        /// </summary>
         public string RenderType { get; set; } = "grid_text";
         public bool Visible { get; set; } = true;
         public bool Sortable { get; set; } = true;
@@ -90,14 +106,27 @@
     }
 
     /// <summary>
-    /// Generic action definition.
+    /// Generic action definition interpreted by frontend adapters independently from the UI library.
     /// </summary>
     public sealed class UiActionDto
     {
         public string ActionId { get; set; } = string.Empty;
         public string Label { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Logical placement of the action (`toolbar`, `bulk`, `row`).
+        /// </summary>
         public string Placement { get; set; } = "row";
+
+        /// <summary>
+        /// Suggested visual presentation (`button`, `menu_item`, `icon`).
+        /// Frontend adapters choose the concrete component.
+        /// </summary>
         public string Presentation { get; set; } = "button";
+
+        /// <summary>
+        /// Semantic action behavior such as `api_call`, `navigate`, `modal`, `download`, `emit`, or `custom`.
+        /// </summary>
         public string Behavior { get; set; } = "api_call";
         public Dictionary<string, object?>? BehaviorConfig { get; set; }
         public DynamicUiActionRequestDto? Request { get; set; }
