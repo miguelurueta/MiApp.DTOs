@@ -77,9 +77,21 @@
         public string ColumnName { get; set; } = string.Empty;
 
         /// <summary>
+        /// Explicit alias for adapters that consume Ant Design `dataIndex`.
+        /// Backend normalization should derive it from `ColumnName` or `Key` when omitted.
+        /// </summary>
+        public string DataIndex { get; set; } = string.Empty;
+
+        /// <summary>
         /// Human-readable title. Maps naturally to `headerName` in MUI and `title` in Ant Design.
         /// </summary>
         public string HeaderName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Explicit alias for adapters that consume Ant Design `title`.
+        /// Backend normalization should derive it from `HeaderName` when omitted.
+        /// </summary>
+        public string Title { get; set; } = string.Empty;
         public string DataType { get; set; } = "text";
 
         /// <summary>
@@ -93,6 +105,9 @@
         public int Width { get; set; } = 120;
         public string Align { get; set; } = "left";
         public bool IsActionColumn { get; set; }
+        public bool Filterable { get; set; } = true;
+        public string FilterType { get; set; } = "text";
+        public List<UiFilterOptionDto>? FilterOptions { get; set; }
     }
 
     /// <summary>
@@ -168,6 +183,15 @@
         public string Field { get; set; } = string.Empty;
         public string? Value { get; set; }
         public List<string>? Values { get; set; }
+    }
+
+    /// <summary>
+    /// Optional predefined filter option for frontend adapters.
+    /// </summary>
+    public sealed class UiFilterOptionDto
+    {
+        public string Text { get; set; } = string.Empty;
+        public string Value { get; set; } = string.Empty;
     }
 
     /// <summary>
