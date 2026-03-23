@@ -81,9 +81,16 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
     public sealed class RegistrarRadicacionEntranteResponseDto
     {
         public string ConsecutivoRadicado { get; set; } = string.Empty;
+        public ReturnRegistraRadicacionDto ReturnRegistraRadicacion { get; set; } = new();
         public string EstadoAsignacion { get; set; } = "Registrado";
         public List<string> Alertas { get; set; } = [];
         public Dictionary<string, object?> MetadataOperativa { get; set; } = [];
+    }
+
+    public sealed class ReturnRegistraRadicacionDto
+    {
+        public string ConsecutivoRadicado { get; set; } = string.Empty;
+        public int IdRadicado { get; set; }
     }
 
     public sealed class ValidarRadicacionEntranteRequestDto
