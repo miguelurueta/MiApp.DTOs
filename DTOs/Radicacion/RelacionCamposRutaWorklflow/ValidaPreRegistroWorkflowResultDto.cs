@@ -1,3 +1,5 @@
+using MiApp.DTOs.DTOs.Workflow.RutaTrabajo;
+
 namespace MiApp.DTOs.DTOs.Radicacion.Tramite
 {
     /// <summary>
@@ -6,6 +8,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
     public sealed class ValidaPreRegistroWorkflowResultDto
     {
         public string NombreRuta { get; set; } = string.Empty;
+        public SolicitaEstructuraRutaWorkflowDto? RutaWorkflow { get; set; }
         public List<RelacionCamposRutaWorklflowDto> Relaciones { get; set; } = [];
     }
 }
