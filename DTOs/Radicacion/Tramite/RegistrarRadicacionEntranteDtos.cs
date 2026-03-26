@@ -91,6 +91,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
     {
         public string ConsecutivoRadicado { get; set; } = string.Empty;
         public int IdRadicado { get; set; }
+        public int IdEstadoRadicado { get; set; }
     }
 
     public sealed class ValidarRadicacionEntranteRequestDto
