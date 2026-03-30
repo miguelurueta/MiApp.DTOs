@@ -62,19 +62,25 @@
     }
 
     /// <summary>
-    /// Column configuration interpreted by frontend adapters such as MUI DataGrid or Ant Design Table.
+    /// Column configuration interpreted by frontend adapters such as MUI DataGrid, AG Grid or Ant Design Table.
     /// </summary>
     public sealed class UiColumnDto
     {
         /// <summary>
-        /// Stable column identifier. Maps naturally to `field` in MUI and `key` in Ant Design.
+        /// Stable column identifier. Maps naturally to `field` in MUI/AG Grid and `key` in Ant Design.
         /// </summary>
         public string Key { get; set; } = string.Empty;
 
         /// <summary>
-        /// Backend/source field name. Frontends may map this to `dataIndex` when needed.
+        /// Backend/source field name. Frontends may map this to `field` or `dataIndex` when needed.
         /// </summary>
         public string ColumnName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Explicit alias for adapters that consume AG Grid `field`.
+        /// Backend normalization should derive it from `ColumnName` or `Key` when omitted.
+        /// </summary>
+        public string Field { get; set; } = string.Empty;
 
         /// <summary>
         /// Explicit alias for adapters that consume Ant Design `dataIndex`.
@@ -120,33 +126,16 @@
         public string Align { get; set; } = "left";
         public bool IsActionColumn { get; set; }
         public bool Filterable { get; set; } = true;
+
+        /// <summary>
+        /// Semantic filter category used by adapters.
+        /// </summary>
         public string FilterType { get; set; } = "text";
 
         /// <summary>
-        /// Backward-compatible alias for AG Grid filter identifiers derived from `FilterType`.
+        /// Explicit alias for AG Grid filter component/type. Empty means adapter default.
         /// </summary>
-        public string AgGridFilterType
-        {
-            get => FilterType switch
-            {
-                "text" => "agTextColumnFilter",
-                "date" => "agDateColumnFilter",
-                "datetime" => "agDateColumnFilter",
-                "select" => "agSetColumnFilter",
-                "number" => "agNumberColumnFilter",
-                "none" => "none",
-                _ => "agTextColumnFilter"
-            };
-            set => FilterType = value switch
-            {
-                "agTextColumnFilter" => "text",
-                "agDateColumnFilter" => "date",
-                "agSetColumnFilter" => "select",
-                "agNumberColumnFilter" => "number",
-                "none" => "none",
-                _ => FilterType
-            };
-        }
+        public string AgGridFilterType { get; set; } = string.Empty;
         public List<UiFilterOptionDto>? FilterOptions { get; set; }
     }
 
