@@ -89,6 +89,20 @@
         public string DataIndex { get; set; } = string.Empty;
 
         /// <summary>
+        /// Backward-compatible alias for consumers that still expect AG Grid style `field`.
+        /// Resolves to `DataIndex`, `ColumnName`, or `Key`.
+        /// </summary>
+        public string Field
+        {
+            get => !string.IsNullOrWhiteSpace(DataIndex)
+                ? DataIndex
+                : !string.IsNullOrWhiteSpace(ColumnName)
+                    ? ColumnName
+                    : Key;
+            set => DataIndex = value;
+        }
+
+        /// <summary>
         /// Human-readable title. Maps naturally to `headerName` in MUI and `title` in Ant Design.
         /// </summary>
         public string HeaderName { get; set; } = string.Empty;
