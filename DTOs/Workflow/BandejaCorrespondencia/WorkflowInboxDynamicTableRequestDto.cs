@@ -10,6 +10,7 @@ namespace MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia
         public string DefaultDbAlias { get; set; } = string.Empty;
         public int IdActividad { get; set; }
         public int IdUsuarioWorkflow { get; set; }
+        public WorkflowColumnListMode ColumnMode { get; set; } = WorkflowColumnListMode.ListaGestionTramite;
         public string EstadoTramite { get; set; } = string.Empty;
         public int SearchType { get; set; } = 1;
         public string Search { get; set; } = string.Empty;
