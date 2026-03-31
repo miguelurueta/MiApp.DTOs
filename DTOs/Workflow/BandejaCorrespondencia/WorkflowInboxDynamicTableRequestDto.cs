@@ -5,6 +5,7 @@ namespace MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia
     /// </summary>
     public sealed class WorkflowInboxDynamicTableRequestDto
     {
+        public int IdUsuarioGestion { get; set; }
         public string NombreRuta { get; set; } = string.Empty;
         public string DefaultDbAlias { get; set; } = string.Empty;
         public int IdActividad { get; set; }
