@@ -122,6 +122,8 @@
         public bool IsActionColumn { get; set; }
         public bool Filterable { get; set; } = true;
         public string FilterType { get; set; } = "text";
+        public string? Pinned { get; set; }
+        public bool? LockPinned { get; set; }
 
         /// <summary>
         /// Backward-compatible alias for AG Grid filter identifiers derived from `FilterType`.
