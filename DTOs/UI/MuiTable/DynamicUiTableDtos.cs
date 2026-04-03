@@ -132,6 +132,8 @@
         /// Semantic filter category used by adapters.
         /// </summary>
         public string FilterType { get; set; } = "text";
+        public string? Pinned { get; set; }
+        public bool? LockPinned { get; set; }
 
         /// <summary>
         /// Explicit alias for AG Grid filter component/type. Empty means adapter default.
