@@ -12,6 +12,7 @@
         public List<UiActionDto> ToolbarActions { get; set; } = [];
         public List<UiActionDto> BulkActions { get; set; } = [];
         public List<UiActionDto> RowActions { get; set; } = [];
+        public List<UiActionDto> MenuActions { get; set; } = [];
         public List<UiCellActionDto> CellActions { get; set; } = [];
         public List<UiActionDto> MenuActions { get; set; } = [];
         public List<string> UserClaims { get; set; } = [];
@@ -78,12 +79,6 @@
         public string ColumnName { get; set; } = string.Empty;
 
         /// <summary>
-        /// Explicit alias for adapters that consume AG Grid `field`.
-        /// Backend normalization should derive it from `ColumnName` or `Key` when omitted.
-        /// </summary>
-        public string Field { get; set; } = string.Empty;
-
-        /// <summary>
         /// Explicit alias for adapters that consume Ant Design `dataIndex`.
         /// Backend normalization should derive it from `ColumnName` or `Key` when omitted.
         /// </summary>
@@ -125,6 +120,8 @@
         public int Order { get; set; }
         public int Width { get; set; } = 120;
         public string Align { get; set; } = "left";
+        public string? Pinned { get; set; }
+        public bool? LockPinned { get; set; }
         public bool IsActionColumn { get; set; }
         public bool Filterable { get; set; } = true;
 
@@ -182,6 +179,8 @@
         public bool RequiresConfirm { get; set; }
         public string? ConfirmTitle { get; set; }
         public string? ConfirmMessage { get; set; }
+        public bool IsDivider { get; set; }
+        public List<UiActionDto>? Children { get; set; }
         public List<string>? RequiredClaimsAny { get; set; }
         public List<string>? RequiredClaimsAll { get; set; }
         public string? ClaimKey { get; set; }

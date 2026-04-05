@@ -2,7 +2,7 @@ namespace MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia
 {
     public enum WorkflowColumnListMode
     {
-        ListaTarea = 0,
-        ListaGestionTramite = 1
+        ListaTarea = 1,
+        ListaGestionTramite = 2
     }
 }
