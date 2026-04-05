@@ -5,6 +5,7 @@ namespace MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia
     /// </summary>
     public sealed class WorkflowInboxExportFileDto
     {
+        public string Format { get; set; } = WorkflowInboxExportFormats.Csv;
         public string ContentType { get; set; } = "text/csv";
         public string FileName { get; set; } = string.Empty;
         public byte[] FileBytes { get; set; } = [];

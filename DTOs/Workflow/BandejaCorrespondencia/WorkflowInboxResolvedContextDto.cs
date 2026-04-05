@@ -10,5 +10,6 @@ namespace MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia
         public int IdRutaWorkflow { get; set; }
         public string NombreRuta { get; set; } = string.Empty;
         public int IdActividad { get; set; }
+        public int? NumeroTareaLista { get; set; }
     }
 }
