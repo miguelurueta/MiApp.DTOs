@@ -14,7 +14,7 @@ namespace MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia
         public int Page { get; set; } = 1;
         public int PageSize { get; set; } = 25;
         public string Format { get; set; } = WorkflowInboxExportFormats.Csv;
-        public string ExportMode { get; set; } = "allMatching";
+        public string ExportMode { get; set; } = WorkflowInboxExportModes.AllMatching;
         public string ReportTitle { get; set; } = string.Empty;
         public List<WorkflowStructuredFilterDto> StructuredFilters { get; set; } = [];
     }
