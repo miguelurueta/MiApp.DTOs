@@ -14,7 +14,6 @@
         public List<UiActionDto> RowActions { get; set; } = [];
         public List<UiActionDto> MenuActions { get; set; } = [];
         public List<UiCellActionDto> CellActions { get; set; } = [];
-        public List<UiActionDto> MenuActions { get; set; } = [];
         public List<string> UserClaims { get; set; } = [];
         public PaginationDto? Pagination { get; set; }
         public SortingDto? Sorting { get; set; }
@@ -129,8 +128,6 @@
         /// Semantic filter category used by adapters.
         /// </summary>
         public string FilterType { get; set; } = "text";
-        public string? Pinned { get; set; }
-        public bool? LockPinned { get; set; }
 
         /// <summary>
         /// Explicit alias for AG Grid filter component/type. Empty means adapter default.
@@ -185,8 +182,6 @@
         public List<string>? RequiredClaimsAll { get; set; }
         public string? ClaimKey { get; set; }
         public List<RowRuleDto>? Rules { get; set; }
-        public List<UiActionDto>? Children { get; set; }
-        public bool IsDivider { get; set; }
     }
 
     /// <summary>
