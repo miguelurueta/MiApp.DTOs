@@ -20,6 +20,7 @@ namespace MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia
         public string SortDir { get; set; } = "ASC";
         public int Page { get; set; } = 1;
         public int PageSize { get; set; } = 25;
+        public string ExportMode { get; set; } = WorkflowInboxExportModes.AllMatching;
         public List<WorkflowStructuredFilterDto> StructuredFilters { get; set; } = [];
     }
 }
