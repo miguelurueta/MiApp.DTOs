@@ -9,11 +9,14 @@ namespace MiApp.DTOs.DTOs.Utilidades
 {
     
     public class AppMeta
-    {
-        public int Total { get; set; }
-        public int Page { get; set; }
-        public int PageSize { get; set; }
-    }
+{
+    public int Total { get; set; }
+    public int Page { get; set; }
+    public int PageSize { get; set; }
+
+    public string? Status { get; set; }
+    public int? RetryAfterMs { get; set; }
+}
 
     public class AppResponses<T>
     {
@@ -24,3 +27,4 @@ namespace MiApp.DTOs.DTOs.Utilidades
         public Object[]? errors { get; set; }
     }
 }
+
