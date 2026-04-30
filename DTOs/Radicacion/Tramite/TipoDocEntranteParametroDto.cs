@@ -16,6 +16,9 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
         public int TipoTramite { get; set; }
         public int? IdWfFlujoTrabajo { get; set; }
         public int UtilRadicacionSimple { get; set; }
+        public int UtilEnvioCorreoCertificado { get; set; }
+        public int UtilFirmaDigitalProtocoloRespuesta { get; set; }
+        public int UtilAgregaDigitalProtocoloRespuesta { get; set; }
         public Dictionary<string, object?> ExtraParametros { get; set; } = new();
     }
 }
