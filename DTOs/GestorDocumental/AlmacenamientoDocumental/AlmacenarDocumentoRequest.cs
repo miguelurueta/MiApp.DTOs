@@ -16,7 +16,5 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental
         public WorkflowStorageDto? Workflow { get; init; }
         public string? FullText { get; init; }
         public int NumeroPaginasDeclaradas { get; init; }
-        public int TipoAlmacenamiento { get; init; } = 2;
-        public bool EvaluarCamposObligatorios { get; init; }
     }
 }
