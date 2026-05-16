@@ -9,6 +9,10 @@ namespace MiApp.DTOs.DTOs.Autenticacion
     public class UsuarioAutenticadoDTO
     {
         public int usuarioId { get; set; }
+        public int IdUsuarioWorkflow { get; set; }
+        public int IdUsuarioWorkflowExt { get; set; }
+        public int IdUsuarioRadicador { get; set; }
+        public int IdUsuarioDa { get; set; }
         public string login { get; set; } = default!;
         public string? email { get; set; }
         public string nombre { get; set; } = default!;
