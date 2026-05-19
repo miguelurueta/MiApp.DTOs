@@ -1,0 +1,65 @@
+﻿using MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia;
+
+namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
+{
+    public sealed class ListaDocumentosRadicadosTreeQueryRequestDto
+    {
+        public int ColumnMode { get; set; } = 2;
+        public string EstadoTramite { get; set; } = string.Empty;
+        public int SearchType { get; set; } = 1;
+        public string Search { get; set; } = string.Empty;
+        public string SortField { get; set; } = "ID";
+        public string SortDir { get; set; } = "ASC";
+        public int Page { get; set; } = 1;
+        public int PageSize { get; set; } = 25;
+        public List<WorkflowStructuredFilterDto> StructuredFilters { get; set; } = [];
+        public bool IncludeConfig { get; set; } = true;
+        public string ViewMode { get; set; } = "flatDocuments";
+        public string? ParentRowId { get; set; }
+        public string? ParentNodeType { get; set; }
+        public int Level { get; set; } = 1;
+
+        public string TableId { get; set; } = "workflowInboxgestion";
+        public string NombreGabinete { get; set; } = string.Empty;
+        public string CampoRadicado { get; set; } = "ENLASE";
+        public string Radicado { get; set; } = string.Empty;
+        public int AplicaTrd { get; set; } = 0;
+    }
+
+    public sealed class ListaDocumentosRadicadosTreeActionRequestDto
+    {
+        public string TableId { get; set; } = "workflowInboxgestion";
+        public string ViewMode { get; set; } = "flatDocuments";
+        public string ActionId { get; set; } = string.Empty;
+        public string RowId { get; set; } = string.Empty;
+        public string? ParentRowId { get; set; }
+        public string NodeType { get; set; } = "documento";
+        public Dictionary<string, object?>? Payload { get; set; }
+    }
+
+    public sealed class ListaDocumentosRadicadosTreeMutationResultDto
+    {
+        public string Operation { get; set; } = string.Empty;
+        public string AffectedRowId { get; set; } = string.Empty;
+        public string? ParentRowId { get; set; }
+        public bool RequiresReloadNode { get; set; }
+        public object? Row { get; set; }
+        public ListaDocumentosRadicadosResolveRequestDto? DocumentResolveRequest { get; set; }
+    }
+
+    public sealed class ListaDocumentosRadicadosResolveRequestDto
+    {
+        public string NombreGabinete { get; set; } = string.Empty;
+        public long IdDocumento { get; set; }
+    }
+
+    public sealed class ListaDocumentosRadicadosLegacyRowDto
+    {
+        public long ID { get; set; }
+        public int DBT { get; set; }
+        public int PAG { get; set; }
+        public string TIPODOCUMENTO { get; set; } = string.Empty;
+        public string ESTADO_FIRMA_DIGITAL { get; set; } = string.Empty;
+        public string? ENLASE { get; set; }
+    }
+}
