@@ -1,4 +1,4 @@
-﻿using MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia;
+using MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia;
 
 namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
 {
@@ -14,12 +14,14 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public int PageSize { get; set; } = 25;
         public List<WorkflowStructuredFilterDto> StructuredFilters { get; set; } = [];
         public bool IncludeConfig { get; set; } = true;
+        public bool? EnablePagination { get; set; }
+        public bool? EnableColumnFilters { get; set; }
         public string ViewMode { get; set; } = "flatDocuments";
         public string? ParentRowId { get; set; }
         public string? ParentNodeType { get; set; }
         public int Level { get; set; } = 1;
 
-        public string TableId { get; set; } = "workflowInboxgestion";
+        public string TableId { get; set; } = "InboxListaRadicados";
         public string NombreGabinete { get; set; } = string.Empty;
         public string CampoRadicado { get; set; } = "ENLASE";
         public string Radicado { get; set; } = string.Empty;
@@ -28,7 +30,7 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
 
     public sealed class ListaDocumentosRadicadosTreeActionRequestDto
     {
-        public string TableId { get; set; } = "workflowInboxgestion";
+        public string TableId { get; set; } = "InboxListaRadicados";
         public string ViewMode { get; set; } = "flatDocuments";
         public string ActionId { get; set; } = string.Empty;
         public string RowId { get; set; } = string.Empty;
@@ -63,3 +65,5 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public string? ENLASE { get; set; }
     }
 }
+
+
