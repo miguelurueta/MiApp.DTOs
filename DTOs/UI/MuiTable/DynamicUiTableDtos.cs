@@ -1,4 +1,4 @@
-﻿namespace MiApp.DTOs.DTOs.UI.MuiTable
+namespace MiApp.DTOs.DTOs.UI.MuiTable
 {
     /// <summary>
     /// Generic dynamic table response with configuration and rows.
@@ -142,7 +142,23 @@
     public sealed class UiRowDto
     {
         public string Id { get; set; } = string.Empty;
+
+        // Alias de compatibilidad para consumidores legacy/canonicos que esperan RowId.
+        public string RowId
+        {
+            get => Id;
+            set => Id = value ?? string.Empty;
+        }
+
         public Dictionary<string, object?> Values { get; set; } = [];
+
+        // Alias de compatibilidad para consumidores que esperan Cells.
+        public Dictionary<string, object?> Cells
+        {
+            get => Values;
+            set => Values = value ?? [];
+        }
+
         public Dictionary<string, object?>? Meta { get; set; }
     }
 
@@ -241,3 +257,4 @@
         public string SortDir { get; set; } = "asc";
     }
 }
+

@@ -21,7 +21,7 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public string? ParentNodeType { get; set; }
         public int Level { get; set; } = 1;
 
-        public string TableId { get; set; } = "InboxListaRadicados";
+        public string TableId { get; set; } = "InboxListaDocumentosRadicado";
         public string NombreGabinete { get; set; } = string.Empty;
         public string CampoRadicado { get; set; } = "ENLASE";
         public string Radicado { get; set; } = string.Empty;
@@ -30,7 +30,7 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
 
     public sealed class ListaDocumentosRadicadosTreeActionRequestDto
     {
-        public string TableId { get; set; } = "InboxListaRadicados";
+        public string TableId { get; set; } = "InboxListaDocumentosRadicado";
         public string ViewMode { get; set; } = "flatDocuments";
         public string ActionId { get; set; } = string.Empty;
         public string RowId { get; set; } = string.Empty;
@@ -65,5 +65,6 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public string? ENLASE { get; set; }
     }
 }
+
 
 
