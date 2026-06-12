@@ -15,6 +15,7 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental
         public ExpedienteStorageDto? Expediente { get; init; }
         public WorkflowStorageDto? Workflow { get; init; }
         public AnexoRespuestaStorageDto? AnexoRespuesta { get; init; }
+        public CabinetIndexSeedEnvelope? CabinetIndexSeed { get; init; }
         public string? FullText { get; init; }
         public int NumeroPaginasDeclaradas { get; init; }
     }
