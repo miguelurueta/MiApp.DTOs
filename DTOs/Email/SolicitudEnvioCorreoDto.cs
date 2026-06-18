@@ -1,0 +1,25 @@
+﻿using System.Collections.Generic;
+
+namespace MiApp.DTOs.DTOs.Email;
+
+public sealed class SolicitudEnvioCorreoDto
+{
+    public required string CodigoProceso { get; init; }
+    public required string EntidadNegocio { get; init; }
+    public required string IdEntidadNegocio { get; init; }
+    public string? NumeroRadicado { get; init; }
+    public string? ReferenciaFuncional { get; init; }
+    public required string CorrelationId { get; init; }
+    public string? IdempotencyKey { get; init; }
+    public required string FromEmail { get; init; }
+    public string? FromName { get; init; }
+    public required IReadOnlyList<CorreoDestinatarioDto> To { get; init; }
+    public IReadOnlyList<CorreoDestinatarioDto> Cc { get; init; } = new List<CorreoDestinatarioDto>();
+    public IReadOnlyList<CorreoDestinatarioDto> Bcc { get; init; } = new List<CorreoDestinatarioDto>();
+    public required string Subject { get; init; }
+    public string? HtmlBody { get; init; }
+    public string? TextBody { get; init; }
+    public string? ProveedorEnvio { get; init; }
+    public string? TipoEnvio { get; init; }
+    public bool RequiereCertificado { get; init; }
+}
