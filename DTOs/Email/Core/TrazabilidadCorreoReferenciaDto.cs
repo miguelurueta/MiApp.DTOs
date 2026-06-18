@@ -1,4 +1,4 @@
-﻿namespace MiApp.DTOs.DTOs.Email;
+namespace MiApp.DTOs.DTOs.Email.Core;
 
 public sealed class TrazabilidadCorreoReferenciaDto
 {
