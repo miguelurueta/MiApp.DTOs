@@ -1,4 +1,4 @@
-namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta
+namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.Core
 {
     public sealed class DocumentoAdjuntoRespuestaRadicadoDto
     {
