@@ -36,8 +36,63 @@ namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.C
     {
         public int MaxRegistros { get; set; } = 500;
         public string? ErrorCode { get; set; }
+        public string? Scope { get; set; }
+        public long? DesdeIdRespuestaRadicado { get; set; }
+        public long? HastaIdRespuestaRadicado { get; set; }
+        public List<string> StableSourceIds { get; set; } = [];
         public bool Force { get; set; }
         public string? Reason { get; set; }
+    }
+
+    public sealed class RespuestaHistoricalDocumentExtractionRunRequestDto
+    {
+        public long? IdRespuestaRadicado { get; set; }
+        public long? DesdeIdRespuestaRadicado { get; set; }
+        public long? HastaIdRespuestaRadicado { get; set; }
+        public List<string> StableSourceIds { get; set; } = [];
+        public List<string> Estados { get; set; } = [];
+        public int MaxDocumentos { get; set; } = 20;
+        public int BatchSize { get; set; } = 20;
+        public long MaxFileBytes { get; set; } = 10 * 1024 * 1024;
+        public int MaxExtractedChars { get; set; } = 120000;
+        public int FragmentMaxChars { get; set; } = 2000;
+        public int MaxFragments { get; set; } = 80;
+        public bool DryRun { get; set; }
+        public bool Force { get; set; }
+        public string? Reason { get; set; }
+    }
+
+    public sealed class RespuestaHistoricalDocumentExtractionRunResponseDto
+    {
+        public string RequestId { get; set; } = string.Empty;
+        public string OperationId { get; set; } = string.Empty;
+        public string Status { get; set; } = "completed";
+        public string Mode { get; set; } = "document_extraction";
+        public bool DryRun { get; set; }
+        public bool Force { get; set; }
+        public int Requested { get; set; }
+        public int Processed { get; set; }
+        public int Ready { get; set; }
+        public int PendingOcr { get; set; }
+        public int Unsupported { get; set; }
+        public int Failed { get; set; }
+        public int Skipped { get; set; }
+        public int FragmentCount { get; set; }
+        public long DurationMs { get; set; }
+        public List<RespuestaHistoricalDocumentExtractionRunItemDto> Items { get; set; } = [];
+        public List<string> Warnings { get; set; } = [];
+    }
+
+    public sealed class RespuestaHistoricalDocumentExtractionRunItemDto
+    {
+        public string StableSourceId { get; set; } = string.Empty;
+        public long? IdRespuestaRadicado { get; set; }
+        public long IdDocumento { get; set; }
+        public string Gabinete { get; set; } = string.Empty;
+        public string? Extension { get; set; }
+        public string ExtractionStatus { get; set; } = string.Empty;
+        public string? ErrorCode { get; set; }
+        public int FragmentCount { get; set; }
     }
 
     public sealed class RespuestaHistoricalIndexacionOperationResponseDto
@@ -77,6 +132,16 @@ namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.C
         public long DuracionPromedioMsPorLote { get; set; }
         public List<RespuestaHistoricalIndexacionOperationSummaryDto> RecentOperations { get; set; } = [];
         public List<string> RecentSanitizedErrors { get; set; } = [];
+        public int Documentos { get; set; }
+        public int DocumentosPendientes { get; set; }
+        public int DocumentosListos { get; set; }
+        public int DocumentosFallidos { get; set; }
+        public int DocumentosPendientesOcr { get; set; }
+        public int DocumentosNoSoportados { get; set; }
+        public int DocumentosOmitidos { get; set; }
+        public int Fragmentos { get; set; }
+        public int FragmentosPersistidos { get; set; }
+        public List<RespuestaHistoricalIndexacionDocumentStatusDto> DocumentosPorEstado { get; set; } = [];
     }
 
     public sealed class RespuestaHistoricalIndexacionOperationSummaryDto
@@ -90,5 +155,21 @@ namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.C
         public int Failed { get; set; }
         public DateTime? StartedAt { get; set; }
         public DateTime? FinishedAt { get; set; }
+    }
+
+    public sealed class RespuestaHistoricalIndexacionStatusRequestDto
+    {
+        public long? IdRespuestaRadicado { get; set; }
+        public long? DesdeIdRespuestaRadicado { get; set; }
+        public long? HastaIdRespuestaRadicado { get; set; }
+        public List<string> StableSourceIds { get; set; } = [];
+        public List<string> Estados { get; set; } = [];
+        public int MaxDocumentos { get; set; } = 1000;
+    }
+
+    public sealed class RespuestaHistoricalIndexacionDocumentStatusDto
+    {
+        public string Estado { get; set; } = string.Empty;
+        public int Total { get; set; }
     }
 }
