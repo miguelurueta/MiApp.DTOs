@@ -57,6 +57,8 @@ namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.C
         public int MaxExtractedChars { get; set; } = 120000;
         public int FragmentMaxChars { get; set; } = 2000;
         public int MaxFragments { get; set; } = 80;
+        public bool IncludeOcr { get; set; }
+        public string? OcrProvider { get; set; }
         public bool DryRun { get; set; }
         public bool Force { get; set; }
         public string? Reason { get; set; }
@@ -78,6 +80,10 @@ namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.C
         public int Failed { get; set; }
         public int Skipped { get; set; }
         public int FragmentCount { get; set; }
+        public int OcrProcessed { get; set; }
+        public int OcrReady { get; set; }
+        public int OcrPending { get; set; }
+        public int OcrFailed { get; set; }
         public long DurationMs { get; set; }
         public List<RespuestaHistoricalDocumentExtractionRunItemDto> Items { get; set; } = [];
         public List<string> Warnings { get; set; } = [];
@@ -93,6 +99,9 @@ namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.C
         public string ExtractionStatus { get; set; } = string.Empty;
         public string? ErrorCode { get; set; }
         public int FragmentCount { get; set; }
+        public bool OcrAttempted { get; set; }
+        public string? OcrProvider { get; set; }
+        public decimal? OcrMeanConfidence { get; set; }
     }
 
     public sealed class RespuestaHistoricalIndexacionOperationResponseDto
