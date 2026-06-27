@@ -16,6 +16,7 @@ public class AppMeta
 
     public string? Status { get; set; }
     public string? RequestId { get; set; }
+    public string? ResponseVersion { get; set; }
     public int? RetryAfterMs { get; set; }
 }
 
