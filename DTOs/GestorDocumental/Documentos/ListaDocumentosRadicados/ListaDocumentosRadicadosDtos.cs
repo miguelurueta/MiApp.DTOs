@@ -25,6 +25,7 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public string NombreGabinete { get; set; } = string.Empty;
         public string CampoRadicado { get; set; } = "ENLASE";
         public string Radicado { get; set; } = string.Empty;
+        public string DocumentRelationScope { get; set; } = "documentsOnly";
         public int AplicaTrd { get; set; } = 0;
     }
 
@@ -63,6 +64,12 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public string TIPODOCUMENTO { get; set; } = string.Empty;
         public string ESTADO_FIRMA_DIGITAL { get; set; } = string.Empty;
         public string? ENLASE { get; set; }
+    }
+
+    public sealed class ListaDocumentosRadicadosQueryResultDto
+    {
+        public IReadOnlyList<ListaDocumentosRadicadosLegacyRowDto> Rows { get; init; } = [];
+        public int TotalRecords { get; init; }
     }
 }
 
