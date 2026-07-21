@@ -167,6 +167,9 @@ namespace MiApp.DTOs.DTOs.General
         public string TagSesion { get; set; }
         public string ComportamientoCampo { get; set; }
         public string dataClear { get; set; }
+        public bool validacionDinamicaDestino { get; set; }
+        public string validacionDinamicaOrigen { get; set; }
+        public int idScriptOrigen { get; set; }
 
         // ---- Clases internas ----
 
