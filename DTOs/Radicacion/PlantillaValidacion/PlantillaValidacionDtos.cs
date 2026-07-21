@@ -90,5 +90,68 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public int id_plantilla_validacion { get; set; }
         public string datos_campo_plantilla { get; set; }
     }
-}
 
+    public sealed class AsignacionCamposValidacionDinamicaRequestDto
+    {
+        public int IdScript { get; set; }
+        public string CampoRadicacion { get; set; } = string.Empty;
+        public int IdPlantillaRadicacion { get; set; }
+        public string IdRegistroValidacion { get; set; } = string.Empty;
+    }
+
+    public sealed class AsignacionCamposValidacionDinamicaResponseDto
+    {
+        public int IdScript { get; set; }
+        public string CampoRadicacion { get; set; } = string.Empty;
+        public List<CampoAsignadoValidacionDinamicaDto> Campos { get; set; } = new();
+    }
+
+    public sealed class CampoAsignadoValidacionDinamicaDto
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string TipoCampo { get; set; } = string.Empty;
+        public string Valor { get; set; } = string.Empty;
+        public bool SoloLectura { get; set; } = true;
+        public string Origen { get; set; } = "VALIDACION_DINAMICA";
+    }
+
+    public sealed class TerceroFormularioRequestDto
+    {
+        public int IdScript { get; set; }
+        public int? IdRegistro { get; set; }
+        public string Modo { get; set; } = string.Empty;
+    }
+
+    public sealed class TerceroFormularioResponseDto
+    {
+        public int IdScript { get; set; }
+        public int? IdRegistro { get; set; }
+        public string NombrePlantillaValidacion { get; set; } = string.Empty;
+        public string CampoPrimaryKey { get; set; } = string.Empty;
+        public List<TerceroCampoFormularioDto> Campos { get; set; } = new();
+        public TerceroFormularioPermisosDto Permisos { get; set; } = new();
+    }
+
+    public sealed class TerceroCampoFormularioDto
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string AliasCampo { get; set; } = string.Empty;
+        public string TipoCampo { get; set; } = string.Empty;
+        public int Orden { get; set; }
+        public bool Visible { get; set; }
+        public bool Obligatorio { get; set; }
+        public bool EsPrimaryKey { get; set; }
+        public bool EsCampoNombre { get; set; }
+        public bool EsCampoIdentificacion { get; set; }
+        public string Control { get; set; } = "input";
+        public bool? Autocomplete { get; set; }
+        public object? Valor { get; set; }
+    }
+
+    public sealed class TerceroFormularioPermisosDto
+    {
+        public bool PuedeAdicionar { get; set; }
+        public bool PuedeEditar { get; set; }
+        public bool PuedeEliminar { get; set; }
+    }
+}
