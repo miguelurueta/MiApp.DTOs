@@ -154,4 +154,23 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public bool PuedeEditar { get; set; }
         public bool PuedeEliminar { get; set; }
     }
+
+    public sealed class TerceroGuardarRequestDto
+    {
+        public int IdScript { get; set; }
+        public Dictionary<string, object?> Campos { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public sealed class TerceroOperacionResponseDto
+    {
+        public int IdScript { get; set; }
+        public int IdRegistro { get; set; }
+        public TerceroRowTomDto RowTom { get; set; } = new();
+    }
+
+    public sealed class TerceroRowTomDto
+    {
+        public object IdValue { get; set; } = string.Empty;
+        public string TexValue { get; set; } = string.Empty;
+    }
 }
