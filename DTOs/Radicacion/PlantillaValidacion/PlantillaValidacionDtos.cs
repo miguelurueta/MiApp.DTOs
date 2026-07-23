@@ -172,6 +172,19 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public int IdScript { get; set; }
     }
 
+    public sealed class TerceroCampoAutocompleteRequestDto
+    {
+        public int IdScript { get; set; }
+        public string NombreCampo { get; set; } = string.Empty;
+        public string TextoBuscado { get; set; } = string.Empty;
+    }
+
+    public sealed class TerceroCampoAutocompleteOptionDto
+    {
+        public object? IdValue { get; set; }
+        public string TexValue { get; set; } = string.Empty;
+    }
+
     public sealed class TerceroOperacionResponseDto
     {
         public int IdScript { get; set; }
