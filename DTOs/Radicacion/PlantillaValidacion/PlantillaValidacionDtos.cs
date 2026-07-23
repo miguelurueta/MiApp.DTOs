@@ -129,7 +129,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public string NombrePlantillaValidacion { get; set; } = string.Empty;
         public string CampoPrimaryKey { get; set; } = string.Empty;
         public List<TerceroCampoFormularioDto> Campos { get; set; } = new();
-        public TerceroFormularioPermisosDto Permisos { get; set; } = new();
+        public TerceroPermisosDto Permisos { get; set; } = new();
     }
 
     public sealed class TerceroCampoFormularioDto
@@ -148,11 +148,16 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public object? Valor { get; set; }
     }
 
-    public sealed class TerceroFormularioPermisosDto
+    public class TerceroPermisosDto
     {
         public bool PuedeAdicionar { get; set; }
         public bool PuedeEditar { get; set; }
         public bool PuedeEliminar { get; set; }
+    }
+
+    [Obsolete("Usar TerceroPermisosDto para el contrato de permisos de terceros/remitentes.")]
+    public sealed class TerceroFormularioPermisosDto : TerceroPermisosDto
+    {
     }
 
     public sealed class TerceroGuardarRequestDto
