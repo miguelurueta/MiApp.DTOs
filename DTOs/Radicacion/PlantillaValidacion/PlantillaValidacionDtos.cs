@@ -167,6 +167,11 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public Dictionary<string, object?> Campos { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     }
 
+    public sealed class TerceroEliminarRequestDto
+    {
+        public int IdScript { get; set; }
+    }
+
     public sealed class TerceroOperacionResponseDto
     {
         public int IdScript { get; set; }
