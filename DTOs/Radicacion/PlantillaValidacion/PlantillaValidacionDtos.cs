@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
 {
@@ -130,6 +130,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public string CampoPrimaryKey { get; set; } = string.Empty;
         public List<TerceroCampoFormularioDto> Campos { get; set; } = new();
         public TerceroPermisosDto Permisos { get; set; } = new();
+        public TerceroUbicacionMetadataDto? Ubicacion { get; set; }
     }
 
     public sealed class TerceroCampoFormularioDto
@@ -146,6 +147,39 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public string Control { get; set; } = "input";
         public bool? Autocomplete { get; set; }
         public object? Valor { get; set; }
+    }
+
+    public sealed class TerceroUbicacionMetadataDto
+    {
+        public bool Habilitada { get; set; }
+        public List<string> CamposRequeridos { get; set; } = new();
+        public List<TerceroCampoSeleccionDto> Campos { get; set; } = new();
+    }
+
+    public sealed class TerceroCampoSeleccionDto
+    {
+        public string NombreCampoLegacy { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public string Control { get; set; } = "select";
+        public string? ValorActual { get; set; }
+        public int? IdValorActual { get; set; }
+        public List<TerceroCampoOpcionDto> Opciones { get; set; } = new();
+        public TerceroCampoDependenciaDto? Dependencia { get; set; }
+    }
+
+    public sealed class TerceroCampoOpcionDto
+    {
+        public int Id { get; set; }
+        public string Valor { get; set; } = string.Empty;
+        public bool Seleccionado { get; set; }
+    }
+
+    public sealed class TerceroCampoDependenciaDto
+    {
+        public string CampoPadreCanonico { get; set; } = string.Empty;
+        public string EndpointOpciones { get; set; } = string.Empty;
+        public string ParametroPadre { get; set; } = string.Empty;
     }
 
     public class TerceroPermisosDto
