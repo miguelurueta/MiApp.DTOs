@@ -138,9 +138,11 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public string NombreCampo { get; set; } = string.Empty;
         public string AliasCampo { get; set; } = string.Empty;
         public string TipoCampo { get; set; } = string.Empty;
+        public int? MaxLength { get; set; }
         public int Orden { get; set; }
         public bool Visible { get; set; }
         public bool Obligatorio { get; set; }
+        public bool ValidaCapitalText { get; set; }
         public bool EsPrimaryKey { get; set; }
         public bool EsCampoNombre { get; set; }
         public bool EsCampoIdentificacion { get; set; }
