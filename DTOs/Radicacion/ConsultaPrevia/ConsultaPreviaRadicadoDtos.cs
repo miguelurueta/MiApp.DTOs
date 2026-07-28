@@ -37,4 +37,42 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public int MaxCampos { get; set; }
         public bool Truncated { get; set; }
     }
+
+    public sealed class ConsultaPreviaRadicadoQueryRequestDto
+    {
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public IReadOnlyList<ConsultaPreviaRadicadoFiltroDto> Filtros { get; set; } = [];
+        public string? Search { get; set; }
+        public int? SearchType { get; set; }
+        public int Page { get; set; } = 1;
+        public int PageSize { get; set; } = 25;
+        public string? SortField { get; set; }
+        public string? SortDir { get; set; }
+        public ConsultaPreviaRadicadoSortDto? Sort { get; set; }
+        public bool? IncludeConfig { get; set; }
+        public ConsultaPreviaRadicadoQueryLimitsDto Limits { get; set; } = new();
+    }
+
+    public sealed class ConsultaPreviaRadicadoFiltroDto
+    {
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string? NombreCampo { get; set; }
+        public string Operador { get; set; } = "contains";
+        public object? Valor { get; set; }
+        public string? ValorDesde { get; set; }
+        public string? ValorHasta { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoSortDto
+    {
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Direction { get; set; } = "asc";
+    }
+
+    public sealed class ConsultaPreviaRadicadoQueryLimitsDto
+    {
+        public int MaxPageSize { get; set; } = 100;
+        public int DefaultPageSize { get; set; } = 25;
+    }
 }
