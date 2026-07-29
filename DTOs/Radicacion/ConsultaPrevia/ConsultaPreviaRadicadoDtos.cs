@@ -75,4 +75,36 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public int MaxPageSize { get; set; } = 100;
         public int DefaultPageSize { get; set; } = 25;
     }
+
+    public sealed class ConsultaPreviaRadicadoDetalleDto
+    {
+        public string Radicado { get; set; } = string.Empty;
+        public long? IdRadicado { get; set; }
+        public long IdPlantilla { get; set; }
+        public string Tipo { get; set; } = string.Empty;
+        public string NombrePlantilla { get; set; } = string.Empty;
+        public IReadOnlyList<ConsultaPreviaRadicadoDetalleCampoDto> Campos { get; set; } = [];
+        public ConsultaPreviaRadicadoAccionesDto AccionesDisponibles { get; set; } = new();
+        public string RequestId { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoDetalleCampoDto
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public object? Valor { get; set; }
+        public string TipoDato { get; set; } = "text";
+        public int Orden { get; set; }
+        public bool Destacado { get; set; }
+        public bool Visible { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAccionesDto
+    {
+        public bool PuedeVerDocumentos { get; set; }
+        public bool PuedeCopiarDatos { get; set; }
+        public bool PuedeAnexarExpediente { get; set; }
+        public bool PuedeRelacionar { get; set; }
+    }
 }
