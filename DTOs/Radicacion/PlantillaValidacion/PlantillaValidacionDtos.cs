@@ -231,11 +231,37 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public int IdScript { get; set; }
         public int IdRegistro { get; set; }
         public TerceroRowTomDto RowTom { get; set; } = new();
+        public TerceroDuplicidadResultadoDto? Duplicidad { get; set; }
     }
 
     public sealed class TerceroRowTomDto
     {
         public object IdValue { get; set; } = string.Empty;
         public string TexValue { get; set; } = string.Empty;
+    }
+
+    public sealed class TerceroDuplicidadResultadoDto
+    {
+        public string CodigoRegla { get; set; } = string.Empty;
+        public string NombreRegla { get; set; } = string.Empty;
+        public string Accion { get; set; } = string.Empty;
+        public string Comparador { get; set; } = string.Empty;
+        public List<TerceroDuplicidadCampoDto> Campos { get; set; } = new();
+        public List<TerceroDuplicidadCandidatoDto> Candidatos { get; set; } = new();
+    }
+
+    public sealed class TerceroDuplicidadCampoDto
+    {
+        public string NombreCampo { get; set; } = string.Empty;
+        public string Normalizador { get; set; } = string.Empty;
+        public string ValorNormalizado { get; set; } = string.Empty;
+        public bool RequiereUnicoCampo { get; set; }
+    }
+
+    public sealed class TerceroDuplicidadCandidatoDto
+    {
+        public object? IdRegistro { get; set; }
+        public string Texto { get; set; } = string.Empty;
+        public Dictionary<string, object?> Valores { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     }
 }
