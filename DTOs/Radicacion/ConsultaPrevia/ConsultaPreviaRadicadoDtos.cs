@@ -107,4 +107,46 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public bool PuedeAnexarExpediente { get; set; }
         public bool PuedeRelacionar { get; set; }
     }
+
+    public sealed class ConsultaPreviaRadicadoCopiarDatosRequestDto
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public long IdPlantillaOrigen { get; set; }
+        public long IdPlantillaDestino { get; set; }
+        public string TipoDestino { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public Dictionary<string, object?>? CamposDestinoActuales { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCopiarDatosResponseDto
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public long IdPlantillaOrigen { get; set; }
+        public long IdPlantillaDestino { get; set; }
+        public string TipoDestino { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoCopiableDto> Campos { get; set; } = [];
+        public IReadOnlyList<ConsultaPreviaRadicadoCampoNoMapeadoDto> CamposNoMapeados { get; set; } = [];
+        public bool RequiereConfirmacionSobrescritura { get; set; }
+        public string RequestId { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoCopiableDto
+    {
+        public string NombreCampoOrigen { get; set; } = string.Empty;
+        public string NombreCampoDestino { get; set; } = string.Empty;
+        public string NombreCanonico { get; set; } = string.Empty;
+        public string Etiqueta { get; set; } = string.Empty;
+        public object? Valor { get; set; }
+        public string Estrategia { get; set; } = "copiar";
+        public bool SobrescribeValorExistente { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoNoMapeadoDto
+    {
+        public string NombreCampoOrigen { get; set; } = string.Empty;
+        public string? NombreCanonico { get; set; }
+        public string Etiqueta { get; set; } = string.Empty;
+        public string Motivo { get; set; } = string.Empty;
+    }
 }
