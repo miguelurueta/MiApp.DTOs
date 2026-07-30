@@ -149,4 +149,60 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public string Etiqueta { get; set; } = string.Empty;
         public string Motivo { get; set; } = string.Empty;
     }
+
+    public sealed class ConsultaPreviaRadicadoAnexarExpedienteRequestDto
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public string? ExpedienteOrigen { get; set; }
+        public string Modo { get; set; } = string.Empty;
+        public bool? Confirmar { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAnexarExpedienteResponseDto
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public string ExpedienteRelacionado { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public bool Aplicado { get; set; }
+        public bool RequiereConfirmacion { get; set; }
+        public int TotalExpedientesRelacionados { get; set; }
+        public string RequestId { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionRequestDto
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public string Modo { get; set; } = string.Empty;
+        public string TipoRelacion { get; set; } = string.Empty;
+        public bool? Confirmar { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionResponseDto
+    {
+        public string RadicadoOrigen { get; set; } = string.Empty;
+        public string? RadicadoDestino { get; set; }
+        public long? IdRadicacionTemporal { get; set; }
+        public string Modo { get; set; } = string.Empty;
+        public string TipoRelacion { get; set; } = string.Empty;
+        public int TotalRelaciones { get; set; }
+        public bool Aplicado { get; set; }
+        public bool DuplicadoEvitado { get; set; }
+        public string RequestId { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoRelacionOperacionDto
+    {
+        public string Operacion { get; set; } = string.Empty;
+        public string Modo { get; set; } = string.Empty;
+        public string TipoRelacion { get; set; } = string.Empty;
+        public bool RequiereConfirmacion { get; set; }
+        public bool SoportaRadicadoDestino { get; set; }
+        public bool SoportaRadicacionTemporal { get; set; }
+    }
 }
