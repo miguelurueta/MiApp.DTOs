@@ -200,12 +200,18 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
     {
         public int IdScript { get; set; }
         public Dictionary<string, object?> Campos { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+        public bool ConfirmarHomonimia { get; set; }
+        public string? CodigoConfirmacionHomonimia { get; set; }
+        public TerceroHomonimiaConfirmacionDto? Homonimia { get; set; }
     }
 
     public sealed class TerceroActualizarRequestDto
     {
         public int IdScript { get; set; }
         public Dictionary<string, object?> Campos { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+        public bool ConfirmarHomonimia { get; set; }
+        public string? CodigoConfirmacionHomonimia { get; set; }
+        public TerceroHomonimiaConfirmacionDto? Homonimia { get; set; }
     }
 
     public sealed class TerceroEliminarRequestDto
@@ -232,6 +238,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public int IdRegistro { get; set; }
         public TerceroRowTomDto RowTom { get; set; } = new();
         public TerceroDuplicidadResultadoDto? Duplicidad { get; set; }
+        public TerceroDuplicidadResultadoDto? Homonimia { get; set; }
     }
 
     public sealed class TerceroRowTomDto
@@ -263,5 +270,12 @@ namespace MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion
         public object? IdRegistro { get; set; }
         public string Texto { get; set; } = string.Empty;
         public Dictionary<string, object?> Valores { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public sealed class TerceroHomonimiaConfirmacionDto
+    {
+        public bool Confirmada { get; set; }
+        public string? CodigoRegla { get; set; }
+        public List<int> CandidatosRevisados { get; set; } = new();
     }
 }
