@@ -7,6 +7,10 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
         public long? IdRadicado { get; set; }
         public string? ConsecutivoRadicado { get; set; }
         public long? IdTareaWorkflow { get; set; }
+        /// <summary>
+        /// Ruta efectiva asociada a <see cref="IdTareaWorkflow"/> en Workflow.
+        /// </summary>
+        public int? IdRutaWorkflow { get; set; }
         public int? EstadoActual { get; set; }
         public string? Tramite { get; set; }
         public string? Remitente { get; set; }
@@ -25,6 +29,10 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
         public long? IdTipoTramite { get; set; }
         public string? NombreTramite { get; set; }
         public bool UtilEstadoPendienteRad { get; set; }
+        /// <summary>
+        /// Alias de compatibilidad de la ruta efectiva. Los consumidores nuevos
+        /// deben usar <c>data.IdRutaWorkflow</c> en la raíz de la respuesta.
+        /// </summary>
         public int? IdRutaWorkflow { get; set; }
         public int? IdRutaWorkflowConfigurada { get; set; }
     }
