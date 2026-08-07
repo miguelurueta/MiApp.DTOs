@@ -25,5 +25,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
         public long? IdTipoTramite { get; set; }
         public string? NombreTramite { get; set; }
         public bool UtilEstadoPendienteRad { get; set; }
+        public int? IdRutaWorkflow { get; set; }
+        public int? IdRutaWorkflowConfigurada { get; set; }
     }
 }
