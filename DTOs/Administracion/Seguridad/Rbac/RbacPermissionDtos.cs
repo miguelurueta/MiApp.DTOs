@@ -23,3 +23,14 @@ public sealed class MenuPermissionRequirementDto
     public uint MenuId { get; set; }
     public string PermissionCode { get; set; } = string.Empty;
 }
+
+/// <summary>
+/// Batch resolution for declarative menu visibility. This is an internal
+/// service/repository contract and is not exposed by the menu HTTP response.
+/// </summary>
+public sealed class MenuPermissionResolutionDto
+{
+    public bool SourceAvailable { get; init; }
+    public IReadOnlySet<uint> ProtectedMenuIds { get; init; } = new HashSet<uint>();
+    public IReadOnlyList<MenuPermissionRequirementDto> Requirements { get; init; } = Array.Empty<MenuPermissionRequirementDto>();
+}
