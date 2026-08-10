@@ -26,6 +26,11 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public string CampoRadicado { get; set; } = "ENLASE";
         public string Radicado { get; set; } = string.Empty;
         public string DocumentRelationScope { get; set; } = "documentsOnly";
+        /// <summary>
+        /// Contexto de origen enviado por la pantalla para habilitar el contrato de eliminación.
+        /// El backend lo normaliza; no constituye una autorización de borrado.
+        /// </summary>
+        public string SourceModule { get; set; } = string.Empty;
         public int AplicaTrd { get; set; } = 0;
     }
 
