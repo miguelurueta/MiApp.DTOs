@@ -141,16 +141,16 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public string Etiqueta { get; set; } = string.Empty;
         public object? Valor { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public ConsultaPreviaRadicadoCampoReferenciaDto? Referencia { get; set; }
+        public ConsultaPreviaRadicadoReferenciaCampoCopiableDto? Referencia { get; set; }
         public string Estrategia { get; set; } = "copiar";
         public bool SobrescribeValorExistente { get; set; }
     }
 
-    public sealed class ConsultaPreviaRadicadoCampoReferenciaDto
+    public sealed class ConsultaPreviaRadicadoReferenciaCampoCopiableDto
     {
         public string Rol { get; set; } = string.Empty;
         public string Tipo { get; set; } = string.Empty;
-        public long Id { get; set; }
+        public int Id { get; set; }
         public string NombreCampoIdDestino { get; set; } = string.Empty;
     }
 
