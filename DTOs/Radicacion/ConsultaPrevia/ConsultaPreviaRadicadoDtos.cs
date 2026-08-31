@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
 {
     public sealed class ConsultaPreviaRadicadoEstructuraDto
@@ -138,8 +140,18 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public string NombreCanonico { get; set; } = string.Empty;
         public string Etiqueta { get; set; } = string.Empty;
         public object? Valor { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public ConsultaPreviaRadicadoCampoReferenciaDto? Referencia { get; set; }
         public string Estrategia { get; set; } = "copiar";
         public bool SobrescribeValorExistente { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoCampoReferenciaDto
+    {
+        public string Rol { get; set; } = string.Empty;
+        public string Tipo { get; set; } = string.Empty;
+        public long Id { get; set; }
+        public string NombreCampoIdDestino { get; set; } = string.Empty;
     }
 
     public sealed class ConsultaPreviaRadicadoCampoNoMapeadoDto
