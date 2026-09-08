@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace MiApp.DTOs.DTOs.Email.Core;
 
@@ -10,7 +11,9 @@ public sealed class SolicitudEnvioCorreoDto
     public string? NumeroRadicado { get; init; }
     public string? ReferenciaFuncional { get; init; }
     public required string CorrelationId { get; init; }
-    public string? IdempotencyKey { get; init; }
+    [Required]
+    [MaxLength(180)]
+    public required string IdempotencyKey { get; init; }
     public required string FromEmail { get; init; }
     public string? FromName { get; init; }
     public required IReadOnlyList<CorreoDestinatarioDto> To { get; init; }
