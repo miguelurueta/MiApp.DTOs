@@ -15,5 +15,6 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales
         public string? RadicadoExterno { get; set; }
         public string? Matricula { get; set; }
         public string? NombreGabinete { get; set; }
+        public int? VersionContrato { get; set; }
     }
 }
