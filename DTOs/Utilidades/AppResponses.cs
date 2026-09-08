@@ -16,7 +16,9 @@ public class AppMeta
 
     public string? Status { get; set; }
     public string? RequestId { get; set; }
+    public string? ResponseVersion { get; set; }
     public int? RetryAfterMs { get; set; }
+    public Dictionary<string, object?>? Metadata { get; set; }
 }
 
     public class AppResponses<T>
