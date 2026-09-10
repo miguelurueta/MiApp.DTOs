@@ -22,9 +22,19 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public int Level { get; set; } = 1;
 
         public string TableId { get; set; } = "InboxListaDocumentosRadicado";
-        public string NombreGabinete { get; set; } = string.Empty;
-        public string CampoRadicado { get; set; } = "ENLASE";
+        /// <summary>Compatibilidad de entrada: el backend lo resuelve nuevamente desde Radicado.</summary>
+        public string? NombreGabinete { get; set; }
+        /// <summary>Compatibilidad de entrada: el backend aplica siempre la relación canónica ENLASE.</summary>
+        public string? CampoRadicado { get; set; }
         public string Radicado { get; set; } = string.Empty;
+        /// <summary>Selecciona de forma explícita el resolver: RADICACION o WORKFLOW.</summary>
+        public string ResolutionSource { get; set; } = string.Empty;
+        /// <summary>Tipo de radicado para RADICACION: entrante o saliente.</summary>
+        public string? Tipo { get; set; }
+        /// <summary>Identificador de ruta requerido exclusivamente para WORKFLOW.</summary>
+        public int? IdRutaWorkflow { get; set; }
+        /// <summary>Identificador de tarea requerido exclusivamente para WORKFLOW.</summary>
+        public int? IdTareaWorkflow { get; set; }
         public string DocumentRelationScope { get; set; } = "documentsOnly";
         /// <summary>
         /// Contexto de origen enviado por la pantalla para habilitar el contrato de eliminación.
