@@ -17,6 +17,9 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public string NombreCanonico { get; set; } = string.Empty;
         public string Etiqueta { get; set; } = string.Empty;
         public string TipoDato { get; set; } = "text";
+        public string Control { get; set; } = "text";
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public ConsultaPreviaRadicadoAutocompleteConfigDto? Autocomplete { get; set; }
         public string Operador { get; set; } = "contains";
         public int Orden { get; set; }
         public bool Visible { get; set; }
@@ -25,6 +28,10 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
         public bool EsFijo { get; set; }
         public string Origen { get; set; } = "plantilla";
         public int? LongitudMaxima { get; set; }
+        [JsonIgnore]
+        public int? CampoSistema { get; set; }
+        [JsonIgnore]
+        public string ComportamientoCampo { get; set; } = string.Empty;
         public IReadOnlyList<ConsultaPreviaRadicadoSelectOptionDto> Opciones { get; set; } = [];
     }
 
@@ -38,6 +45,35 @@ namespace MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia
     {
         public int MaxCampos { get; set; }
         public bool Truncated { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAutocompleteRequestDto
+    {
+        public string Tipo { get; set; } = string.Empty;
+        public string Texto { get; set; } = string.Empty;
+        public int? Limite { get; set; }
+        public IReadOnlyDictionary<string, object?> Contexto { get; set; } =
+            new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public sealed class ConsultaPreviaRadicadoAutocompleteResponseDto
+    {
+        public string NombreCanonico { get; set; } = string.Empty;
+        public IReadOnlyList<ConsultaPreviaRadicadoAutocompleteItemDto> Items { get; set; } = [];
+        public bool HasMore { get; set; }
+    }
+
+    public sealed class ConsultaPreviaRadicadoAutocompleteItemDto
+    {
+        public string Value { get; set; } = string.Empty;
+        public string Label { get; set; } = string.Empty;
+    }
+
+    public sealed class ConsultaPreviaRadicadoAutocompleteConfigDto
+    {
+        public bool Enabled { get; set; }
+        public int MinSearchLength { get; set; }
+        public int MaxResults { get; set; }
     }
 
     public sealed class ConsultaPreviaRadicadoQueryRequestDto
