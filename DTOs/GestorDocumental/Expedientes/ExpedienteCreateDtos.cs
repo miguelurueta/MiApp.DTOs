@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using System.ComponentModel.DataAnnotations;
 using MiApp.DTOs.DTOs.GestorDocumental.InstrumentosArchivisticos;
 
 namespace MiApp.DTOs.DTOs.GestorDocumental.Expedientes;
@@ -85,4 +86,89 @@ public sealed class ExpedienteCreateModelDto
     [JsonPropertyName("areasIniciales")] public IReadOnlyList<AreaOrganicaDto> AreasIniciales { get; init; } = [];
     [JsonPropertyName("instrumentosIniciales")] public IReadOnlyList<InstrumentoArchivisticoDto> InstrumentosIniciales { get; init; } = [];
     [JsonPropertyName("defaults")] public ExpedienteCreateDefaultsDto Defaults { get; init; } = new();
+}
+
+public sealed class CrearExpedienteRequestDto
+{
+    [Required, StringLength(120, MinimumLength = 1)]
+    [JsonPropertyName("nombreExpediente")]
+    public string NombreExpediente { get; init; } = string.Empty;
+
+    [StringLength(120)]
+    [JsonPropertyName("aliasExpediente")]
+    public string? AliasExpediente { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idTipoExpediente")]
+    public int IdTipoExpediente { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idTipoUnidadDocumental")]
+    public int IdTipoUnidadDocumental { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idInstrumento")]
+    public int IdInstrumento { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idCiclo")]
+    public int IdCiclo { get; init; }
+
+    [JsonPropertyName("idFondo")]
+    public int? IdFondo { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idOrganigrama")]
+    public int IdOrganigrama { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idArea")]
+    public int IdArea { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idSerie")]
+    public int IdSerie { get; init; }
+
+    [JsonPropertyName("idSubSerie")]
+    public int? IdSubSerie { get; init; }
+
+    [JsonPropertyName("fechaExtremaInicial")]
+    public DateTime FechaExtremaInicial { get; init; }
+
+    [JsonPropertyName("fechaExtremaFinal")]
+    public DateTime? FechaExtremaFinal { get; init; }
+
+    [Range(0, int.MaxValue)]
+    [JsonPropertyName("numeroFolios")]
+    public int? NumeroFolios { get; init; }
+
+    [JsonPropertyName("idResponsable")]
+    public int? IdResponsable { get; init; }
+
+    [JsonPropertyName("idUnidadConservacion")]
+    public int? IdUnidadConservacion { get; init; }
+}
+
+public sealed class CrearExpedienteResponseDto
+{
+    [JsonPropertyName("idExpediente")]
+    public int IdExpediente { get; init; }
+
+    [JsonPropertyName("codigoUnico")]
+    public string CodigoUnico { get; init; } = string.Empty;
+
+    [JsonPropertyName("codigoCorto")]
+    public string CodigoCorto { get; init; } = string.Empty;
+
+    [JsonPropertyName("consecutivo")]
+    public int Consecutivo { get; init; }
+
+    [JsonPropertyName("aliasExpediente")]
+    public string? AliasExpediente { get; init; }
+
+    [JsonPropertyName("fechaRetencionGestion")]
+    public DateTime? FechaRetencionGestion { get; init; }
+
+    [JsonPropertyName("fechaRetencionCentral")]
+    public DateTime? FechaRetencionCentral { get; init; }
 }
