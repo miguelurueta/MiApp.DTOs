@@ -35,6 +35,12 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados
         public int? IdRutaWorkflow { get; set; }
         /// <summary>Identificador de tarea requerido exclusivamente para WORKFLOW.</summary>
         public int? IdTareaWorkflow { get; set; }
+        /// <summary>
+        /// Política de acceso para WORKFLOW: GESTION_RESPUESTA o WORKFLOW_INBOX.
+        /// Si se omite en WORKFLOW, el backend aplica GESTION_RESPUESTA.
+        /// No aplica para RADICACION.
+        /// </summary>
+        public string? WorkflowAccessMode { get; set; }
         public string DocumentRelationScope { get; set; } = "documentsOnly";
         /// <summary>
         /// Contexto de origen enviado por la pantalla para habilitar el contrato de eliminación.
