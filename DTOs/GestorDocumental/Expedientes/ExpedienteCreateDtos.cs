@@ -172,3 +172,103 @@ public sealed class CrearExpedienteResponseDto
     [JsonPropertyName("fechaRetencionCentral")]
     public DateTime? FechaRetencionCentral { get; init; }
 }
+
+public sealed class ExpedienteEditCapabilitiesDto
+{
+    [JsonPropertyName("puedeEditar")] public bool PuedeEditar { get; init; }
+    [JsonPropertyName("puedeCambiarClasificacion")] public bool PuedeCambiarClasificacion { get; init; }
+    [JsonPropertyName("puedeCambiarResponsable")] public bool PuedeCambiarResponsable { get; init; }
+    [JsonPropertyName("camposSoloLectura")] public IReadOnlyList<string> CamposSoloLectura { get; init; } = [];
+    [JsonPropertyName("razonesBloqueo")] public IReadOnlyList<string> RazonesBloqueo { get; init; } = [];
+}
+
+public sealed class ExpedienteEditModelDto
+{
+    [JsonPropertyName("expediente")] public ExpedienteDetalleDto Expediente { get; init; } = new();
+    [JsonPropertyName("capabilities")] public ExpedienteEditCapabilitiesDto Capabilities { get; init; } = new();
+    [JsonPropertyName("tiposExpediente")] public IReadOnlyList<TipoExpedienteDto> TiposExpediente { get; init; } = [];
+    [JsonPropertyName("tiposUnidadDocumental")] public IReadOnlyList<TipoUnidadDocumentalDto> TiposUnidadDocumental { get; init; } = [];
+    [JsonPropertyName("unidadesConservacion")] public IReadOnlyList<UnidadConservacionDto> UnidadesConservacion { get; init; } = [];
+    [JsonPropertyName("fondos")] public IReadOnlyList<FondoDto> Fondos { get; init; } = [];
+    [JsonPropertyName("ciclos")] public IReadOnlyList<CicloArchivoDto> Ciclos { get; init; } = [];
+    [JsonPropertyName("organigramas")] public IReadOnlyList<OrganigramaDto> Organigramas { get; init; } = [];
+    [JsonPropertyName("areasIniciales")] public IReadOnlyList<AreaOrganicaDto> AreasIniciales { get; init; } = [];
+    [JsonPropertyName("instrumentosIniciales")] public IReadOnlyList<InstrumentoArchivisticoDto> InstrumentosIniciales { get; init; } = [];
+}
+
+public sealed class EditarExpedienteRequestDto
+{
+    [Required, StringLength(120, MinimumLength = 1)]
+    [JsonPropertyName("nombreExpediente")]
+    public string NombreExpediente { get; init; } = string.Empty;
+
+    [StringLength(120)]
+    [JsonPropertyName("aliasExpediente")]
+    public string? AliasExpediente { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idTipoExpediente")]
+    public int IdTipoExpediente { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idTipoUnidadDocumental")]
+    public int IdTipoUnidadDocumental { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idInstrumento")]
+    public int IdInstrumento { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idCiclo")]
+    public int IdCiclo { get; init; }
+
+    [JsonPropertyName("idFondo")]
+    public int? IdFondo { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idOrganigrama")]
+    public int IdOrganigrama { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idArea")]
+    public int IdArea { get; init; }
+
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("idSerie")]
+    public int IdSerie { get; init; }
+
+    [JsonPropertyName("idSubSerie")]
+    public int? IdSubSerie { get; init; }
+
+    [JsonPropertyName("fechaExtremaInicial")]
+    public DateTime FechaExtremaInicial { get; init; }
+
+    [JsonPropertyName("fechaExtremaFinal")]
+    public DateTime? FechaExtremaFinal { get; init; }
+
+    [Range(0, int.MaxValue)]
+    [JsonPropertyName("numeroFolios")]
+    public int? NumeroFolios { get; init; }
+
+    [JsonPropertyName("idResponsable")]
+    public int? IdResponsable { get; init; }
+
+    [JsonPropertyName("idUnidadConservacion")]
+    public int? IdUnidadConservacion { get; init; }
+
+    [StringLength(64)]
+    [JsonPropertyName("rowVersion")]
+    public string? RowVersion { get; init; }
+}
+
+public sealed class EditarExpedienteResponseDto
+{
+    [JsonPropertyName("idExpediente")]
+    public int IdExpediente { get; init; }
+
+    [JsonPropertyName("codigoUnico")]
+    public string CodigoUnico { get; init; } = string.Empty;
+
+    [JsonPropertyName("actualizado")]
+    public bool Actualizado { get; init; }
+}
