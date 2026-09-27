@@ -27,6 +27,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
         public long? IdGabinete { get; set; }
         public string? NombreGabinete { get; set; }
         public long? IdTipoTramite { get; set; }
+        public string? TipoPlantillaTramite { get; set; }
         public string? NombreTramite { get; set; }
         public bool UtilEstadoPendienteRad { get; set; }
         /// <summary>
