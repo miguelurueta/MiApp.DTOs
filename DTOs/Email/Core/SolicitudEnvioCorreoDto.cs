@@ -14,7 +14,7 @@ public sealed class SolicitudEnvioCorreoDto
     [Required]
     [MaxLength(180)]
     public required string IdempotencyKey { get; init; }
-    public required string FromEmail { get; init; }
+    public string? FromEmail { get; init; }
     public string? FromName { get; init; }
     public required IReadOnlyList<CorreoDestinatarioDto> To { get; init; }
     public IReadOnlyList<CorreoDestinatarioDto> Cc { get; init; } = new List<CorreoDestinatarioDto>();
