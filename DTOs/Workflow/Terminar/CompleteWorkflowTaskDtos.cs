@@ -37,7 +37,7 @@ public static class WorkflowTerminationHeaders
 public sealed record CompleteWorkflowTaskNotificationDto(
     [property: JsonPropertyName("estado")] string Estado,
     [property: JsonPropertyName("codigoAlarma")] string? CodigoAlarma = null,
-    [property: JsonPropertyName("idEmailOutbox")] int? IdEmailOutbox = null,
+    [property: JsonPropertyName("idEmailOutbox")] long? IdEmailOutbox = null,
     [property: JsonPropertyName("messageId")] string? MessageId = null,
     [property: JsonPropertyName("correlationId")] string? CorrelationId = null,
     [property: JsonPropertyName("proveedorEnvio")] string? ProveedorEnvio = null,
