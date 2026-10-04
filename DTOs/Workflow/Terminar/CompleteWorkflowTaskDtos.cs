@@ -32,6 +32,20 @@ public static class WorkflowTerminationHeaders
 }
 
 /// <summary>
+/// Reports the non-blocking result of requesting the Workflow-task email.
+/// </summary>
+public sealed record CompleteWorkflowTaskNotificationDto(
+    [property: JsonPropertyName("estado")] string Estado,
+    [property: JsonPropertyName("codigoAlarma")] string? CodigoAlarma = null,
+    [property: JsonPropertyName("idEmailOutbox")] long? IdEmailOutbox = null,
+    [property: JsonPropertyName("messageId")] string? MessageId = null,
+    [property: JsonPropertyName("correlationId")] string? CorrelationId = null,
+    [property: JsonPropertyName("proveedorEnvio")] string? ProveedorEnvio = null,
+    [property: JsonPropertyName("tipoEnvio")] string? TipoEnvio = null,
+    [property: JsonPropertyName("estadoEnvio")] string? EstadoEnvio = null,
+    [property: JsonPropertyName("fueIdempotente")] bool FueIdempotente = false);
+
+/// <summary>
 /// Confirms the durable result of a Workflow-task completion.
 /// </summary>
 public sealed record CompleteWorkflowTaskResponseDto(
@@ -41,7 +55,8 @@ public sealed record CompleteWorkflowTaskResponseDto(
     [property: JsonPropertyName("modoConsistencia")] WorkflowTransitionConsistencyDto ModoConsistencia,
     [property: JsonPropertyName("idAuditoria")] long? IdAuditoria,
     [property: JsonPropertyName("idEstadoCreado")] long? IdEstadoCreado = null,
-    [property: JsonPropertyName("tipo")] string Tipo = "Normal");
+    [property: JsonPropertyName("tipo")] string Tipo = "Normal",
+    [property: JsonPropertyName("notificacion")] CompleteWorkflowTaskNotificationDto? Notificacion = null);
 
 /// <summary>
 /// Consistency mode actually used by the completed transition.
