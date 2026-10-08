@@ -9,8 +9,9 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Editor
         public long EntityId { get; set; }
         public long? DocumentId { get; set; }
 
-        public long TemplateDefinitionId { get; set; }
-        public string TemplateCode { get; set; } = null!;
+        public long? TemplateDefinitionId { get; set; }
+        public int? TemplateVersion { get; set; }
+        public string? TemplateCode { get; set; }
 
         public string Html { get; set; } = null!;
         public List<EditorDocumentImageResponseDto> Images { get; set; } = new();
