@@ -13,7 +13,10 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.Editor
         public string? DocumentHtml { get; set; }
         public string? StatusCode { get; set; }
         public List<string> ImageUids { get; set; } = new();
+        [System.Obsolete("La auditoría se obtiene del claim usuarioid y este campo se ignora.")]
         public string? CreatedBy { get; set; }
+
+        [System.Obsolete("La auditoría se obtiene del claim usuarioid y este campo se ignora.")]
         public string? UpdatedBy { get; set; }
     }
 }
