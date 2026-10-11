@@ -256,9 +256,9 @@ public sealed class EditarExpedienteRequestDto
     [JsonPropertyName("idUnidadConservacion")]
     public int? IdUnidadConservacion { get; init; }
 
-    [StringLength(64)]
+    [StringLength(128)]
     [JsonPropertyName("rowVersion")]
-    public string? RowVersion { get; init; }
+    public string RowVersion { get; init; } = string.Empty;
 }
 
 public sealed class EditarExpedienteResponseDto
