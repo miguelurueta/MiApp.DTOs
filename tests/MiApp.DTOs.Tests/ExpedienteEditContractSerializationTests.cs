@@ -59,4 +59,27 @@ public sealed class ExpedienteEditContractSerializationTests
         Assert.Equal("Responsable histórico",
             document.RootElement.GetProperty("nombreResponsable").GetString());
     }
+
+    [Fact]
+    public void EditModel_AcceptsLegacyDetailDuringCompatibleRepositorySequence()
+    {
+        ExpedienteDetalleDto legacyDetail = new()
+        {
+            IdExpediente = 330,
+            CodigoUnico = "EXP-330",
+            NombreResponsable = "Responsable histórico",
+            RowVersion = "opaque-token"
+        };
+
+        var dto = new ExpedienteEditModelDto
+        {
+            Expediente = legacyDetail
+        };
+
+        Assert.Equal(330, dto.Expediente.IdExpediente);
+        Assert.Equal("EXP-330", dto.Expediente.CodigoUnico);
+        Assert.Equal("Responsable histórico", dto.Expediente.NombreResponsable);
+        Assert.Equal("opaque-token", dto.Expediente.RowVersion);
+        Assert.Null(dto.Expediente.IdentificacionResponsable);
+    }
 }

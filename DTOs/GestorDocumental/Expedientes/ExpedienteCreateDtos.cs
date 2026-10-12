@@ -227,6 +227,44 @@ public sealed class ExpedienteEditDetalleDto
     [JsonPropertyName("fechaRetencionGestion")] public DateTime? FechaRetencionGestion { get; init; }
     [JsonPropertyName("fechaRetencionCentral")] public DateTime? FechaRetencionCentral { get; init; }
     [JsonPropertyName("rowVersion")] public string? RowVersion { get; init; }
+
+    /// <summary>
+    /// Conserva compatibilidad fuente durante la integración secuencial entre
+    /// MiApp.DTOs y MiApp.Services. El contrato histórico no contiene la
+    /// identificación del responsable, por lo que ese valor permanece nulo.
+    /// </summary>
+    public static implicit operator ExpedienteEditDetalleDto(ExpedienteDetalleDto source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+
+        return new ExpedienteEditDetalleDto
+        {
+            IdExpediente = source.IdExpediente,
+            CodigoUnico = source.CodigoUnico,
+            NombreExpediente = source.NombreExpediente,
+            AliasExpediente = source.AliasExpediente,
+            EstadoExpediente = source.EstadoExpediente,
+            EstadoPublico = source.EstadoPublico,
+            IdTipoExpediente = source.IdTipoExpediente,
+            IdTipoUnidadDocumental = source.IdTipoUnidadDocumental,
+            IdInstrumento = source.IdInstrumento,
+            IdCiclo = source.IdCiclo,
+            IdFondo = source.IdFondo,
+            IdOrganigrama = source.IdOrganigrama,
+            IdArea = source.IdArea,
+            IdSerie = source.IdSerie,
+            IdSubSerie = source.IdSubSerie,
+            FechaExtremaInicial = source.FechaExtremaInicial,
+            FechaExtremaFinal = source.FechaExtremaFinal,
+            NumeroFolios = source.NumeroFolios,
+            IdResponsable = source.IdResponsable,
+            NombreResponsable = source.NombreResponsable,
+            IdUnidadConservacion = source.IdUnidadConservacion,
+            FechaRetencionGestion = source.FechaRetencionGestion,
+            FechaRetencionCentral = source.FechaRetencionCentral,
+            RowVersion = source.RowVersion
+        };
+    }
 }
 
 public sealed class EditarExpedienteRequestDto
