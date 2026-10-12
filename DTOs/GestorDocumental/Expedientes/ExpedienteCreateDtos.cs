@@ -184,7 +184,7 @@ public sealed class ExpedienteEditCapabilitiesDto
 
 public sealed class ExpedienteEditModelDto
 {
-    [JsonPropertyName("expediente")] public ExpedienteDetalleDto Expediente { get; init; } = new();
+    [JsonPropertyName("expediente")] public ExpedienteEditDetalleDto Expediente { get; init; } = new();
     [JsonPropertyName("capabilities")] public ExpedienteEditCapabilitiesDto Capabilities { get; init; } = new();
     [JsonPropertyName("tiposExpediente")] public IReadOnlyList<TipoExpedienteDto> TiposExpediente { get; init; } = [];
     [JsonPropertyName("tiposUnidadDocumental")] public IReadOnlyList<TipoUnidadDocumentalDto> TiposUnidadDocumental { get; init; } = [];
@@ -194,6 +194,39 @@ public sealed class ExpedienteEditModelDto
     [JsonPropertyName("organigramas")] public IReadOnlyList<OrganigramaDto> Organigramas { get; init; } = [];
     [JsonPropertyName("areasIniciales")] public IReadOnlyList<AreaOrganicaDto> AreasIniciales { get; init; } = [];
     [JsonPropertyName("instrumentosIniciales")] public IReadOnlyList<InstrumentoArchivisticoDto> InstrumentosIniciales { get; init; } = [];
+}
+
+/// <summary>
+/// Proyección exclusiva de la precarga de edición. Mantiene la forma histórica
+/// del detalle anidado sin ampliar el contrato público del endpoint de detalle.
+/// </summary>
+public sealed class ExpedienteEditDetalleDto
+{
+    [JsonPropertyName("idExpediente")] public int IdExpediente { get; init; }
+    [JsonPropertyName("codigoUnico")] public string CodigoUnico { get; init; } = string.Empty;
+    [JsonPropertyName("nombreExpediente")] public string? NombreExpediente { get; init; }
+    [JsonPropertyName("aliasExpediente")] public string? AliasExpediente { get; init; }
+    [JsonPropertyName("estadoExpediente")] public int EstadoExpediente { get; init; }
+    [JsonPropertyName("estadoPublico")] public int EstadoPublico { get; init; }
+    [JsonPropertyName("idTipoExpediente")] public int? IdTipoExpediente { get; init; }
+    [JsonPropertyName("idTipoUnidadDocumental")] public int? IdTipoUnidadDocumental { get; init; }
+    [JsonPropertyName("idInstrumento")] public int? IdInstrumento { get; init; }
+    [JsonPropertyName("idCiclo")] public int? IdCiclo { get; init; }
+    [JsonPropertyName("idFondo")] public int? IdFondo { get; init; }
+    [JsonPropertyName("idOrganigrama")] public int? IdOrganigrama { get; init; }
+    [JsonPropertyName("idArea")] public int? IdArea { get; init; }
+    [JsonPropertyName("idSerie")] public int? IdSerie { get; init; }
+    [JsonPropertyName("idSubSerie")] public int? IdSubSerie { get; init; }
+    [JsonPropertyName("fechaExtremaInicial")] public DateTime? FechaExtremaInicial { get; init; }
+    [JsonPropertyName("fechaExtremaFinal")] public DateTime? FechaExtremaFinal { get; init; }
+    [JsonPropertyName("numeroFolios")] public int? NumeroFolios { get; init; }
+    [JsonPropertyName("idResponsable")] public int? IdResponsable { get; init; }
+    [JsonPropertyName("nombreResponsable")] public string? NombreResponsable { get; init; }
+    [JsonPropertyName("identificacionResponsable")] public string? IdentificacionResponsable { get; init; }
+    [JsonPropertyName("idUnidadConservacion")] public int? IdUnidadConservacion { get; init; }
+    [JsonPropertyName("fechaRetencionGestion")] public DateTime? FechaRetencionGestion { get; init; }
+    [JsonPropertyName("fechaRetencionCentral")] public DateTime? FechaRetencionCentral { get; init; }
+    [JsonPropertyName("rowVersion")] public string? RowVersion { get; init; }
 }
 
 public sealed class EditarExpedienteRequestDto
@@ -256,7 +289,10 @@ public sealed class EditarExpedienteRequestDto
     [JsonPropertyName("idUnidadConservacion")]
     public int? IdUnidadConservacion { get; init; }
 
-    [StringLength(128)]
+    /// <summary>
+    /// Token opaco y obligatorio de concurrencia obtenido desde edit-model.
+    /// </summary>
+    [Required, StringLength(128, MinimumLength = 1)]
     [JsonPropertyName("rowVersion")]
     public string RowVersion { get; init; } = string.Empty;
 }
