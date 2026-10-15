@@ -28,6 +28,8 @@ public sealed class RadicationCompletionWorkflowDto
 {
     public string TaskId { get; init; } = string.Empty;
 
+    public long TokenVersion { get; init; }
+
     public string? TransitionsPreviewUri { get; init; }
 
     public RadicationManagedDestinationPreviewDto? ManagedDestinationPreview { get; init; }
