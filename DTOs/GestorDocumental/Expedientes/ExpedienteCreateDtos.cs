@@ -268,8 +268,8 @@ public sealed class ExpedienteEditDetalleDto
 
     /// <summary>
     /// Conserva compatibilidad fuente durante la integración secuencial entre
-    /// MiApp.DTOs y MiApp.Services. El contrato histórico no contiene la
-    /// identificación del responsable, por lo que ese valor permanece nulo.
+    /// MiApp.DTOs y MiApp.Services, incluyendo ambos datos textuales opcionales
+    /// del responsable sin reconstruir una identidad relacional.
     /// </summary>
     public static implicit operator ExpedienteEditDetalleDto(ExpedienteDetalleDto source)
     {
