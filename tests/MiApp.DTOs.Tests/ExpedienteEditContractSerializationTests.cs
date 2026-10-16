@@ -34,7 +34,6 @@ public sealed class ExpedienteEditContractSerializationTests
             JsonSerializer.Serialize(new ExpedienteDetalleDto()));
         var expectedNames = detailDocument.RootElement.EnumerateObject()
             .Select(property => property.Name)
-            .Append("identificacionResponsable")
             .ToHashSet(StringComparer.Ordinal);
         var actualNames = expediente.EnumerateObject()
             .Select(property => property.Name)
@@ -44,18 +43,20 @@ public sealed class ExpedienteEditContractSerializationTests
     }
 
     [Fact]
-    public void GeneralDetail_DoesNotExposeResponsibleIdentification()
+    public void GeneralDetail_ExposesTextualResponsibleWithoutRelationalId()
     {
         var dto = new ExpedienteDetalleDto
         {
             IdExpediente = 330,
             CodigoUnico = "EXP-330",
-            NombreResponsable = "Responsable histórico"
+            NombreResponsable = "Responsable histórico",
+            IdentificacionResponsable = "123456"
         };
 
         using var document = JsonDocument.Parse(JsonSerializer.Serialize(dto));
 
-        Assert.False(document.RootElement.TryGetProperty("identificacionResponsable", out _));
+        Assert.Equal("123456", document.RootElement.GetProperty("identificacionResponsable").GetString());
+        Assert.False(document.RootElement.TryGetProperty("idResponsable", out _));
         Assert.Equal("Responsable histórico",
             document.RootElement.GetProperty("nombreResponsable").GetString());
     }
