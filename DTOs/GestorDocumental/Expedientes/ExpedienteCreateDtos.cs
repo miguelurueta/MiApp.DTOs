@@ -57,21 +57,55 @@ public sealed class AreaOrganicaDto
     [JsonPropertyName("activo")] public bool Activo { get; init; }
 }
 
-public sealed class ResponsableGestionDto
-{
-    [JsonPropertyName("idResponsable")] public int IdResponsable { get; init; }
-    [JsonPropertyName("nombreCompleto")] public string NombreCompleto { get; init; } = string.Empty;
-    [JsonPropertyName("identificacion")] public string? Identificacion { get; init; }
-    [JsonPropertyName("cargo")] public string? Cargo { get; init; }
-    [JsonPropertyName("area")] public string? Area { get; init; }
-}
-
 public sealed class ExpedienteCreateDefaultsDto
 {
     [JsonPropertyName("idOrganigrama")] public int? IdOrganigrama { get; init; }
     [JsonPropertyName("idArea")] public int? IdArea { get; init; }
-    [JsonPropertyName("idResponsable")] public int? IdResponsable { get; init; }
+    [JsonPropertyName("idInstrumento")] public int? IdInstrumento { get; init; }
+    [JsonPropertyName("idCiclo")] public int? IdCiclo { get; init; }
+    [JsonPropertyName("idTipoExpediente")] public int? IdTipoExpediente { get; init; }
+    [JsonPropertyName("idTipoUnidadDocumental")] public int? IdTipoUnidadDocumental { get; init; }
+    [JsonPropertyName("idFondo")] public int? IdFondo { get; init; }
+    [JsonPropertyName("idUnidadConservacion")] public int? IdUnidadConservacion { get; init; }
     [JsonPropertyName("fechaExtremaInicial")] public DateTime FechaExtremaInicial { get; init; }
+}
+
+[JsonConverter(typeof(JsonStringEnumConverter<ExpedienteAutocompleteCampo>))]
+public enum ExpedienteAutocompleteCampo
+{
+    [JsonStringEnumMemberName("nombreExpediente")] NombreExpediente,
+    [JsonStringEnumMemberName("aliasExpediente")] AliasExpediente,
+    [JsonStringEnumMemberName("nombreResponsable")] NombreResponsable,
+    [JsonStringEnumMemberName("identificacionResponsable")] IdentificacionResponsable
+}
+
+public sealed class ExpedienteAutocompleteRequestDto
+{
+    [JsonPropertyName("campo")]
+    public ExpedienteAutocompleteCampo Campo { get; init; }
+
+    [Required, StringLength(120, MinimumLength = 2)]
+    [JsonPropertyName("texto")]
+    public string Texto { get; init; } = string.Empty;
+
+    [Range(1, 20)]
+    [JsonPropertyName("limite")]
+    public int Limite { get; init; } = 10;
+}
+
+public sealed class ExpedienteAutocompleteResponseDto
+{
+    [JsonPropertyName("campo")] public ExpedienteAutocompleteCampo Campo { get; init; }
+    [JsonPropertyName("items")] public IReadOnlyList<ExpedienteAutocompleteItemDto> Items { get; init; } = [];
+    [JsonPropertyName("hasMore")] public bool HasMore { get; init; }
+}
+
+public sealed class ExpedienteAutocompleteItemDto
+{
+    [JsonPropertyName("valor")] public string Valor { get; init; } = string.Empty;
+    [JsonPropertyName("etiqueta")] public string Etiqueta { get; init; } = string.Empty;
+    [JsonPropertyName("nombreResponsable")] public string? NombreResponsable { get; init; }
+    [JsonPropertyName("identificacionResponsable")] public string? IdentificacionResponsable { get; init; }
 }
 
 public sealed class ExpedienteCreateModelDto
@@ -142,8 +176,13 @@ public sealed class CrearExpedienteRequestDto
     [JsonPropertyName("numeroFolios")]
     public int? NumeroFolios { get; init; }
 
-    [JsonPropertyName("idResponsable")]
-    public int? IdResponsable { get; init; }
+    [StringLength(255)]
+    [JsonPropertyName("nombreResponsable")]
+    public string? NombreResponsable { get; init; }
+
+    [StringLength(120)]
+    [JsonPropertyName("identificacionResponsable")]
+    public string? IdentificacionResponsable { get; init; }
 
     [JsonPropertyName("idUnidadConservacion")]
     public int? IdUnidadConservacion { get; init; }
@@ -220,7 +259,6 @@ public sealed class ExpedienteEditDetalleDto
     [JsonPropertyName("fechaExtremaInicial")] public DateTime? FechaExtremaInicial { get; init; }
     [JsonPropertyName("fechaExtremaFinal")] public DateTime? FechaExtremaFinal { get; init; }
     [JsonPropertyName("numeroFolios")] public int? NumeroFolios { get; init; }
-    [JsonPropertyName("idResponsable")] public int? IdResponsable { get; init; }
     [JsonPropertyName("nombreResponsable")] public string? NombreResponsable { get; init; }
     [JsonPropertyName("identificacionResponsable")] public string? IdentificacionResponsable { get; init; }
     [JsonPropertyName("idUnidadConservacion")] public int? IdUnidadConservacion { get; init; }
@@ -257,8 +295,8 @@ public sealed class ExpedienteEditDetalleDto
             FechaExtremaInicial = source.FechaExtremaInicial,
             FechaExtremaFinal = source.FechaExtremaFinal,
             NumeroFolios = source.NumeroFolios,
-            IdResponsable = source.IdResponsable,
             NombreResponsable = source.NombreResponsable,
+            IdentificacionResponsable = source.IdentificacionResponsable,
             IdUnidadConservacion = source.IdUnidadConservacion,
             FechaRetencionGestion = source.FechaRetencionGestion,
             FechaRetencionCentral = source.FechaRetencionCentral,
@@ -321,8 +359,13 @@ public sealed class EditarExpedienteRequestDto
     [JsonPropertyName("numeroFolios")]
     public int? NumeroFolios { get; init; }
 
-    [JsonPropertyName("idResponsable")]
-    public int? IdResponsable { get; init; }
+    [StringLength(255)]
+    [JsonPropertyName("nombreResponsable")]
+    public string? NombreResponsable { get; init; }
+
+    [StringLength(120)]
+    [JsonPropertyName("identificacionResponsable")]
+    public string? IdentificacionResponsable { get; init; }
 
     [JsonPropertyName("idUnidadConservacion")]
     public int? IdUnidadConservacion { get; init; }
