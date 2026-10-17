@@ -4,7 +4,7 @@ public sealed class WorkflowTransitionPreviewDto
 {
     public long IdTarea { get; init; }
     public string EstadoTarea { get; init; } = string.Empty;
-    public string TokenVersion { get; init; } = string.Empty;
+    public long TokenVersion { get; init; }
     public WorkflowEffectiveRouteDto RutaEfectiva { get; init; } = new();
     public IReadOnlyList<WorkflowTransitionConnectorDto> Transiciones { get; init; } = [];
 }
