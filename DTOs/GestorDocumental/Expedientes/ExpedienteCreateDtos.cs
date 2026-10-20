@@ -122,11 +122,28 @@ public sealed class ExpedienteCreateModelDto
     [JsonPropertyName("defaults")] public ExpedienteCreateDefaultsDto Defaults { get; init; } = new();
 }
 
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed class CrearExpedienteRequestDto
 {
-    [Required, StringLength(120, MinimumLength = 1)]
+    [StringLength(70)]
     [JsonPropertyName("nombreExpediente")]
-    public string NombreExpediente { get; init; } = string.Empty;
+    public string? NombreExpediente { get; init; }
+
+    [JsonPropertyName("temaExpediente")]
+    public string? TemaExpediente { get; init; }
+
+    [JsonPropertyName("asuntoExpediente")]
+    public string? AsuntoExpediente { get; init; }
+
+    [JsonPropertyName("observacionExpediente")]
+    public string? ObservacionExpediente { get; init; }
+
+    [JsonPropertyName("nombreSolicitante")]
+    public string? NombreSolicitante { get; init; }
+
+    [StringLength(60)]
+    [JsonPropertyName("identificacionSolicitante")]
+    public string? IdentificacionSolicitante { get; init; }
 
     [StringLength(120)]
     [JsonPropertyName("aliasExpediente")]
@@ -264,6 +281,24 @@ public sealed class ExpedienteEditDetalleDto
     [JsonPropertyName("idUnidadConservacion")] public int? IdUnidadConservacion { get; init; }
     [JsonPropertyName("fechaRetencionGestion")] public DateTime? FechaRetencionGestion { get; init; }
     [JsonPropertyName("fechaRetencionCentral")] public DateTime? FechaRetencionCentral { get; init; }
+    [JsonPropertyName("temaExpediente")]
+    public string? TemaExpediente { get; init; }
+
+    [JsonPropertyName("asuntoExpediente")]
+    public string? AsuntoExpediente { get; init; }
+
+    [JsonPropertyName("observacionExpediente")]
+    public string? ObservacionExpediente { get; init; }
+
+    [JsonPropertyName("nombreSolicitante")]
+    public string? NombreSolicitante { get; init; }
+
+    [StringLength(60)]
+    [JsonPropertyName("identificacionSolicitante")]
+    public string? IdentificacionSolicitante { get; init; }
+
+    [JsonPropertyName("paginasDigitalizadas")] public int PaginasDigitalizadas { get; init; }
+    [JsonPropertyName("documentosElectronicos")] public int DocumentosElectronicos { get; init; }
     [JsonPropertyName("rowVersion")] public string? RowVersion { get; init; }
 
     /// <summary>
@@ -300,20 +335,83 @@ public sealed class ExpedienteEditDetalleDto
             IdUnidadConservacion = source.IdUnidadConservacion,
             FechaRetencionGestion = source.FechaRetencionGestion,
             FechaRetencionCentral = source.FechaRetencionCentral,
+            TemaExpediente = source.TemaExpediente,
+            AsuntoExpediente = source.AsuntoExpediente,
+            ObservacionExpediente = source.ObservacionExpediente,
+            NombreSolicitante = source.NombreSolicitante,
+            IdentificacionSolicitante = source.IdentificacionSolicitante,
+            PaginasDigitalizadas = source.PaginasDigitalizadas,
+            DocumentosElectronicos = source.DocumentosElectronicos,
             RowVersion = source.RowVersion
         };
     }
 }
 
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed class EditarExpedienteRequestDto
 {
-    [Required, StringLength(120, MinimumLength = 1)]
+    private readonly HashSet<string> _providedFields = new(StringComparer.Ordinal);
+    /// <summary>Distinguishes an omitted JSON property from an explicit null.</summary>
+    public bool IsProvided(string propertyName) => _providedFields.Contains(propertyName);
+
+    [StringLength(70)]
     [JsonPropertyName("nombreExpediente")]
-    public string NombreExpediente { get; init; } = string.Empty;
+    public string? NombreExpediente
+    {
+        get => _nombreExpediente;
+        init { _nombreExpediente = value; _providedFields.Add(nameof(NombreExpediente)); }
+    }
+    private string? _nombreExpediente;
+
+    [JsonPropertyName("temaExpediente")]
+    public string? TemaExpediente
+    {
+        get => _temaExpediente;
+        init { _temaExpediente = value; _providedFields.Add(nameof(TemaExpediente)); }
+    }
+    private string? _temaExpediente;
+
+    [JsonPropertyName("asuntoExpediente")]
+    public string? AsuntoExpediente
+    {
+        get => _asuntoExpediente;
+        init { _asuntoExpediente = value; _providedFields.Add(nameof(AsuntoExpediente)); }
+    }
+    private string? _asuntoExpediente;
+
+    [JsonPropertyName("observacionExpediente")]
+    public string? ObservacionExpediente
+    {
+        get => _observacionExpediente;
+        init { _observacionExpediente = value; _providedFields.Add(nameof(ObservacionExpediente)); }
+    }
+    private string? _observacionExpediente;
+
+    [JsonPropertyName("nombreSolicitante")]
+    public string? NombreSolicitante
+    {
+        get => _nombreSolicitante;
+        init { _nombreSolicitante = value; _providedFields.Add(nameof(NombreSolicitante)); }
+    }
+    private string? _nombreSolicitante;
+
+    [StringLength(60)]
+    [JsonPropertyName("identificacionSolicitante")]
+    public string? IdentificacionSolicitante
+    {
+        get => _identificacionSolicitante;
+        init { _identificacionSolicitante = value; _providedFields.Add(nameof(IdentificacionSolicitante)); }
+    }
+    private string? _identificacionSolicitante;
 
     [StringLength(120)]
     [JsonPropertyName("aliasExpediente")]
-    public string? AliasExpediente { get; init; }
+    public string? AliasExpediente
+    {
+        get => _aliasExpediente;
+        init { _aliasExpediente = value; _providedFields.Add(nameof(AliasExpediente)); }
+    }
+    private string? _aliasExpediente;
 
     [Range(1, int.MaxValue)]
     [JsonPropertyName("idTipoExpediente")]
@@ -332,7 +430,12 @@ public sealed class EditarExpedienteRequestDto
     public int IdCiclo { get; init; }
 
     [JsonPropertyName("idFondo")]
-    public int? IdFondo { get; init; }
+    public int? IdFondo
+    {
+        get => _idFondo;
+        init { _idFondo = value; _providedFields.Add(nameof(IdFondo)); }
+    }
+    private int? _idFondo;
 
     [Range(1, int.MaxValue)]
     [JsonPropertyName("idOrganigrama")]
@@ -347,28 +450,58 @@ public sealed class EditarExpedienteRequestDto
     public int IdSerie { get; init; }
 
     [JsonPropertyName("idSubSerie")]
-    public int? IdSubSerie { get; init; }
+    public int? IdSubSerie
+    {
+        get => _idSubSerie;
+        init { _idSubSerie = value; _providedFields.Add(nameof(IdSubSerie)); }
+    }
+    private int? _idSubSerie;
 
     [JsonPropertyName("fechaExtremaInicial")]
     public DateTime FechaExtremaInicial { get; init; }
 
     [JsonPropertyName("fechaExtremaFinal")]
-    public DateTime? FechaExtremaFinal { get; init; }
+    public DateTime? FechaExtremaFinal
+    {
+        get => _fechaExtremaFinal;
+        init { _fechaExtremaFinal = value; _providedFields.Add(nameof(FechaExtremaFinal)); }
+    }
+    private DateTime? _fechaExtremaFinal;
 
     [Range(0, int.MaxValue)]
     [JsonPropertyName("numeroFolios")]
-    public int? NumeroFolios { get; init; }
+    public int? NumeroFolios
+    {
+        get => _numeroFolios;
+        init { _numeroFolios = value; _providedFields.Add(nameof(NumeroFolios)); }
+    }
+    private int? _numeroFolios;
 
     [StringLength(255)]
     [JsonPropertyName("nombreResponsable")]
-    public string? NombreResponsable { get; init; }
+    public string? NombreResponsable
+    {
+        get => _nombreResponsable;
+        init { _nombreResponsable = value; _providedFields.Add(nameof(NombreResponsable)); }
+    }
+    private string? _nombreResponsable;
 
     [StringLength(120)]
     [JsonPropertyName("identificacionResponsable")]
-    public string? IdentificacionResponsable { get; init; }
+    public string? IdentificacionResponsable
+    {
+        get => _identificacionResponsable;
+        init { _identificacionResponsable = value; _providedFields.Add(nameof(IdentificacionResponsable)); }
+    }
+    private string? _identificacionResponsable;
 
     [JsonPropertyName("idUnidadConservacion")]
-    public int? IdUnidadConservacion { get; init; }
+    public int? IdUnidadConservacion
+    {
+        get => _idUnidadConservacion;
+        init { _idUnidadConservacion = value; _providedFields.Add(nameof(IdUnidadConservacion)); }
+    }
+    private int? _idUnidadConservacion;
 
     /// <summary>
     /// Token opaco y obligatorio de concurrencia obtenido desde edit-model.
