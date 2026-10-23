@@ -10,7 +10,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
         public long IdEstadoRadicado { get; set; }
         public long? IdRadicado { get; set; }
         public string ConsecutivoRadicado { get; set; } = string.Empty;
-        public long IdTareaWorkflow { get; set; }
+        public long? IdTareaWorkflow { get; set; }
         public int EstadoAnterior { get; set; } = 1;
         public int EstadoActual { get; set; } = 0;
         public bool RequiereGestionDocumental { get; set; } = true;
