@@ -2,6 +2,8 @@ namespace MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.C
 {
     public sealed class RespuestaHistoricalContextResponseDto
     {
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.Comun.AgentContextEnvelope? AgentContext { get; set; }
         public string RequestId { get; set; } = string.Empty;
         public string ContextStatus { get; set; } = "empty";
         public RespuestaHistoricalClassificationDto Clasificacion { get; set; } = new();
