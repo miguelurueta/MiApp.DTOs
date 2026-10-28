@@ -14,7 +14,9 @@ public sealed class SolicitudEnvioCorreoDto
     [Required]
     [MaxLength(180)]
     public required string IdempotencyKey { get; init; }
+    /// <summary>Optional selector of an active sender belonging to the authenticated company.</summary>
     public string? FromEmail { get; init; }
+    /// <summary>Legacy input; dispatch uses nombre_remitente from company configuration.</summary>
     public string? FromName { get; init; }
     public required IReadOnlyList<CorreoDestinatarioDto> To { get; init; }
     public IReadOnlyList<CorreoDestinatarioDto> Cc { get; init; } = new List<CorreoDestinatarioDto>();

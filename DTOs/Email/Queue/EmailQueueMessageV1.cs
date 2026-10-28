@@ -1,7 +1,9 @@
-﻿namespace MiApp.DTOs.DTOs.Email.Queue;
+namespace MiApp.DTOs.DTOs.Email.Queue;
 
 public sealed class EmailQueueMessageV1
 {
+    /// <summary>Identifies persisted delivery content, including the resolved company sender.
+    /// Consumers must use the outbox snapshot, not current sender configuration.</summary>
     public long IdEmailOutbox { get; set; }
     public string MessageId { get; set; } = string.Empty;
     public string CorrelationId { get; set; } = string.Empty;
