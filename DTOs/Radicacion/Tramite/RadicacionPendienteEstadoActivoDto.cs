@@ -26,6 +26,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
     {
         public long? IdGabinete { get; set; }
         public string? NombreGabinete { get; set; }
+        /// <summary>Clave concreta del trámite en el catálogo de su dirección; nunca la clasificación tipo_tramite ni el ID de tipología.</summary>
         public long? IdTipoTramite { get; set; }
         public string? TipoPlantillaTramite { get; set; }
         public string? NombreTramite { get; set; }
