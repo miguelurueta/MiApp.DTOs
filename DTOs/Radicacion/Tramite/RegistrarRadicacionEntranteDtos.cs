@@ -85,6 +85,16 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
         public string EstadoAsignacion { get; set; } = "Registrado";
         public List<string> Alertas { get; set; } = [];
         public Dictionary<string, object?> MetadataOperativa { get; set; } = [];
+        /// <summary>Contexto acreditado del documento registrado; no representa la clasificación ni una tipología seleccionada.</summary>
+        public RadicacionPendienteContextoDocumentalDto? ContextoDocumental { get; set; }
+        public int? PlantillaId { get; set; }
+        public int? TipoPlantillaId { get; set; }
+        public int? EstadoActual { get; set; }
+        public long? IdTareaWorkflow { get; set; }
+        public int? IdRutaWorkflow { get; set; }
+        public bool RequiereGestionDocumental { get; set; }
+        public bool TieneTramiteDocumentalActivoEstado0 { get; set; }
+        public string DestinoPostRegistro { get; set; } = "resumen";
     }
 
     public sealed class ReturnRegistraRadicacionDto
