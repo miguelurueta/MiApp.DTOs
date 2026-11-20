@@ -5,6 +5,8 @@ namespace MiApp.DTOs.DTOs.Email.Core;
 
 public sealed class SolicitudEnvioCorreoDto
 {
+    /// <summary>Opaque references prepared for this authenticated user/company and business operation. No paths or URLs.</summary>
+    public IReadOnlyList<string> Adjuntos { get; init; } = Array.Empty<string>();
     public required string CodigoProceso { get; init; }
     public required string EntidadNegocio { get; init; }
     public required string IdEntidadNegocio { get; init; }
