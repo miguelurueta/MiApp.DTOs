@@ -49,6 +49,22 @@ namespace MiApp.DTOs.DTOs.GestorDocumental.ContextoDocumental
         [JsonPropertyName("idTareaWorkflow")]
         public int? IdTareaWorkflow { get; init; }
 
+        /// <summary>Documento persistido cuando el origen utiliza referencias propias.</summary>
+        [JsonPropertyName("idDocumento"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public long? IdDocumento { get; init; }
+        /// <summary>Expediente informado por el contexto de Producción.</summary>
+        [JsonPropertyName("idExpediente"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public int? IdExpediente { get; init; }
+        /// <summary>Registro de Producción con precisión decimal conservada.</summary>
+        [JsonPropertyName("idRegistroProduccionDocumental"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? IdRegistroProduccionDocumental { get; init; }
+        /// <summary>Registro de Migración con precisión decimal conservada.</summary>
+        [JsonPropertyName("idRegistroMigracion"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? IdRegistroMigracion { get; init; }
+        /// <summary>Columnas de gabinete verificadas, exclusivas del alcance interno de lectura.</summary>
+        [JsonIgnore]
+        public string[]? CamposGabinete { get; init; }
+
         [JsonPropertyName("businessKey")]
         public string? BusinessKey { get; init; }
     }
