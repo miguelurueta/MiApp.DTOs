@@ -18,6 +18,9 @@ public sealed class RbacConsultaFiltroDto
     [StringLength(80)] public string? PerfilCodigo { get; set; }
     public DateTime? DesdeUtc { get; set; }
     public DateTime? HastaUtc { get; set; }
+    /// <summary>Previsualización opcional solo en detalle del perfil.</summary>
+    public string? OperacionImpacto { get; set; }
+    public uint? UsuarioImpactoId { get; set; }
 }
 
 /// <summary>Perfil administrativo; no contiene permisos implícitos ni datos personales.</summary>
